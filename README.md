@@ -16,10 +16,10 @@
 
 **Target data flow:**
 
-### Mapping
+#### Mapping
 `Lidar → ESP32C3 → RDK X5 → SLAM`
 
-### Movements
+#### Movements
 `Lidar → ESP32C3 → RDK X5 → EasyNav → ESP32 → Servos`
 
 or 
