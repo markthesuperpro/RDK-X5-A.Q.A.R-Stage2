@@ -10,8 +10,6 @@
 - **Hardware:** D-Robotics RDK X5 + ESP32 + ESP32C3 + RaspberryPi-Zero-2W
 - **Repository status:** Finalizing
 
----
-
 ## Project Overview
 **Target data flow:**
 ##### Mapping
