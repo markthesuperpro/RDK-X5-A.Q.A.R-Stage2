@@ -13,7 +13,6 @@
 ---
 
 ## Project Overview
-_________________________________________________________________________________
 **Target data flow:**
 ##### Mapping
 `Lidar → ESP32C3 → RDK X5 → SLAM`
