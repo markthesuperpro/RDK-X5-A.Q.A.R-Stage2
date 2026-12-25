@@ -13,19 +13,17 @@
 ---
 
 ## Project Overview
-
-**Target data flow:**
 _________________________________________________________________________________
+**Target data flow:**
 ##### Mapping
 `Lidar → ESP32C3 → RDK X5 → SLAM`
 
 ##### Movements
+###### With Lidar
 `Lidar → ESP32C3 → RDK X5 → EasyNav → ESP32 → Servos`
-
-or 
-
+###### Without Lidar
 `Joystick → ESP32C3 → RDK X5 → ESP32 → Servos`
-
+_________________________________________________________________________________
 **Target Perception Pipeline:**
 
 `Raspberry-AI-cam → RaspberryPi-Zero-2W → RDK X5 → YOLOv8m Pose Detection → Monitoring Callback`
