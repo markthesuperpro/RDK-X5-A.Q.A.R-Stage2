@@ -1,12 +1,14 @@
 # Autonomous-Quadruped-Assisting-Robot-A.Q.A.R
 
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&pause=1000&color=F79E5B&background=FFC6A100&vCenter=true&width=440&lines=A.Q.A.R.+A+quadruped+monitoring+robot)](https://git.io/typing-svg)
+
 **Robotics Dream Keeper Challenge — Winter 2026**
 
 - **Participant:** Mark
 - **Project:** RDK X5-Autonomous-Quadruped-Monitoring-Robot
-- **Current stage:** Stage 2 — Build
-- **Hardware:** D-Robotics RDK X5 + ESP32
-- **Repository status:** Development
+- **Current stage:** Stage 3 — Launch
+- **Hardware:** D-Robotics RDK X5 + ESP32 + ESP32C3 + RaspberryPi-Zero-2W
+- **Repository status:** Finalizing
 
 ---
 
@@ -14,13 +16,21 @@
 
 **Target data flow:**
 
-`Sensors → RDK X5 (TROS / ROS 2) → SLAM → Nav Firmware → ESP32 → Servos`
+# Mapping
+`Lidar → ESP32C3 → RDK X5 → SLAM`
+
+# Movements
+`Lidar → ESP32C3 → RDK X5 → EasyNav → ESP32 → Servos`
+
+or 
+
+`Joystick → ESP32C3 → RDK X5 → ESP32 → Servos`
 
 **Target Perception Pipeline:**
 
-`Camera → AI Perception → Monitoring Events`
+`Raspberry-AI-cam → RaspberryPi-Zero-2W → RDK X5 → YOLOv8m Pose Detection → Monitoring Callback`
 
-The RDK X5 performs navigation and sensory calculations. The ESP32 handles motor control and converts movement commands into quadruped locomotion.
+The RDK X5 performs navigation and sensory calculations (e.g. AI pose detection). Meanwhile, ESP32 handles motor control and converts movement commands into quadruped locomotion. Finally, ESP32C3 handles Joystick/Lidar inputs and forwards that datas to RDK X5.
 
 See [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) for the complete system design, ROS 2 interfaces, compute allocation and failure handling.
 
@@ -31,27 +41,25 @@ See [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/b
 | Development board | D-Robotics RDK X5 | Main computing platform |
 | Storage | microSD card | System storage and Boot Firmware |
 | ESP32 | ESP32 DEVKIT | Motor Controller |
-| Camera | - | Video Stream |
-| LiDar | - | Sensory |
-| 3D Parts (for robot) | Made with PETG | Robot foundations |
-| Servo Motors | microServo | Robot movement |
-| Development PC | Laptop | Development and remote access |
+| ESP32C3 | ESP32C3 DEVKIT | Joystick and Lidar Inputs Forwarder |
+| RaspberryPi Zero 2W | RaberryPi-Zero-2W | Camera Inputs Streamer |
+| RaspberryPi AI Cam | Official Raspberrypi AI Cam Model | Camera Inputs Capture |
+| MS200 Lidar | MS200 Lidar | Lidar Scan for Navigation and Mapping |
+| SeeedStudio Thumb Joystick | Thumb Joystick V1.1 | Manual Joystick Inputs |
+| 3D Parts (for robot) | PETG | Robot foundations |
+| Servo Motors | MicroServo motors | Robot movement |
 
 ### Hardware Setup
 
 ![Hardware setup](evidence/hardware.png)
-*stage 1*
+*stage 3*
 
 **Connection details:**
 | Component | Connection | Purpose |
 |---|---|---|
-| Development board | USB Port+Cable | Remote desktop |
 | MicroSD card | MicroSD card port | System storage and Boot Firmware |
-| Camera | UDP | Video Stream |
 | ESP32 | UDP | Motor Controller |
-| LiDar Sensor | Serial | Environment detection |
 | USB power supply cable | USB cable + Adapter | Charging RDK |
-| Development laptop | - | Programming and Screen |
 
 
 ## Tested Software Environment
@@ -65,7 +73,7 @@ See [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/b
 | Python | 3.15.2 |
 | ROS 2 | Humble |
 | SLAM | TBD |
-| Nav Firmware | Humble |
+| Nav Firmware | EasyNav-Humble |
 | Other dependencies | ffmpeg* |
 
 # Stage 1 - Ignite
@@ -163,5 +171,5 @@ Third-party components remain subject to their respective licenses.
 **Current stage:** Stage 2
 
 - [Official Challenge Repository](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter)
-- [Project Showcase](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Mark-Project-rdk-x5-stage1-demo.md)
+- [Project Showcase](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md)
 - [Community Update](https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1565947368782831757)
