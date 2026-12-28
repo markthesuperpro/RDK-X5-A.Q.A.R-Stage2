@@ -618,7 +618,7 @@ source install/setup.bash
 python3 /quadbot/launch/patrolling_node.py
 ```
 
-STOP:
+## SHUTDOWN, RECOVERY, and SAFETY LIMITS — Challenge 1.5:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
 # Others
