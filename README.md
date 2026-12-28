@@ -126,11 +126,16 @@ See the Stage1_setup guide here:
 | [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md) | Tasks milestones |
 | [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/docs/ENGINEERING_PLAN.md) | BOM, Five Risks, Repo structure |
 
+# Stage 3 — Launch
+
+STOP:
+Ctrl-C. Programs can automatically adjust again on startup
+
 ## Results and Verification
 
 | Test | Configuration | Actual Result | Status |
 |---|---|---|---|
-| System boot | N/A | System boot successfully | ok. |
+| System boot | - | System boot successfully | ok. |
 | Network / SSH | Enabled | Successful SSH | working. |
 | Sensor | Webcam connected | Can transmit Photo and Video | working. |
 | AI inference (#TODO) | N/A | N/A | N/A |
