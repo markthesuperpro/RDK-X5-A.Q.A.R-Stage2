@@ -90,7 +90,7 @@ This video marks the completion of [Stage 3](https://github.com/markthesuperpro/
 # Stage 1 - Ignite - (Deprecated)
 
 > [!WARNING]
-> ### This setup is deprecated. Please follow the latest updates on [Stage 3](placeholder link).
+> ### This setup is deprecated. Please follow the latest updates on [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main#stage-3--launch).
 
 __________________________________________________________________________________________________
 
@@ -361,7 +361,7 @@ ros2 run topic_tools transform /scan /scan_stamped sensor_msgs/msg/LaserScan \
 -i sensor_msgs std_msgs rclpy --wait-for-start
 ```
 ## 4. Mapping
-**Ensure you already have /scan_stamped in [Preparing Topics for Mapping and Navigation](placeholder)**
+**Ensure you already have /scan_stamped in [Preparing Topics for Mapping and Navigation](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main#3-preparing-topics-for-mapping-and-navigation)**
 
 ### 4.1 Connecting Base_Link to Laser_Frame
 This can make mapping easier as there will be less instability
