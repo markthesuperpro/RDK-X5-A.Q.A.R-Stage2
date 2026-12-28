@@ -53,6 +53,8 @@ A.Q.A.R. is built for extended monitoring and assistance, combining efficient pa
 
 PlaceHolder - For now :)
 
+This video marks the completion of [Stage 3]()
+
 ## Hardware
 
 | Component | Model / Specification | Purpose |
