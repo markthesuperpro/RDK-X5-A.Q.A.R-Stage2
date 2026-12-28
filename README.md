@@ -342,6 +342,11 @@ source /opt/tros/humble/setup.bash
 source ~/uros_ws/install/local_setup.bash
 ros2 topic echo /scan
 ```
+
+#### Rviz2 visualization
+When visualizing in Rviz2 by adding topic /scan and setting fixed frame to laser_frame, you should see:
+
+![laser_frame](evidence/laser_frame.png)
 ## 3. Preparing Topics for Mapping and Navigation
 
 Keep in mind this will be used in both mapping and navigation. Real-time simulations for navigation and mapping require timestamps. However, timestamps sent from ESP32/ESP32C3 will never be accurate enough. Therefor, we use a custom python script to stamp down os time frames into /scan as /scan_stamped. 
