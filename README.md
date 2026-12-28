@@ -344,7 +344,6 @@ ros2 topic echo /scan
 ```
 ## 3. Preparing Topics for Mapping and Navigation
 
-### 3.1 Stamping OS time to /scan_stamped
 Keep in mind this will be used in both mapping and navigation. Real-time simulations for navigation and mapping require timestamps. However, timestamps sent from ESP32/ESP32C3 will never be accurate enough. Therefor, we use a custom python script to stamp down os time frames into /scan as /scan_stamped. 
 
 ```bash
