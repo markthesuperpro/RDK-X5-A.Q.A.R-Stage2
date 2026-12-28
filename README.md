@@ -158,11 +158,11 @@ Ctrl-C. Programs can automatically adjust again on startup. There is no safety i
 
 ## Next Challenge Stages
 
-| Stage | Planned development |
-|---|---|
-| Stage 1 — Ignite | Initial hardware and AI demonstration |
-| Stage 2 — Build | Further development and integration |
-| Stage 3 — Launch | Complete project demonstration and evaluation |
+| Stage | Planned development | Status |
+|---|---|---|
+| Stage 1 — Ignite | Initial hardware and AI demonstration | COMPLETED |
+| Stage 2 — Build | Further development and integration | COMPLETED |
+| Stage 3 — Launch | Complete project demonstration and evaluation | COMPLETED |
 
 ## License
 
