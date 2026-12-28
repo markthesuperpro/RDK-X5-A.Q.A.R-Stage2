@@ -53,7 +53,7 @@ A.Q.A.R. is built for extended monitoring and assistance, combining efficient pa
 
 PlaceHolder - For now :)
 
-This video marks the completion of [Stage 3]()
+This video marks the completion of [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/README.md#stage-3--launch)
 
 ## Hardware
 
