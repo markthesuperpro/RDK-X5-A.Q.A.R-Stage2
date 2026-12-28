@@ -39,9 +39,13 @@ RaspberryPi-AI-Camera ─▶ RaspberryPi-Zero-2W ──────────�
 ```
 _________________________________________________________________________________
 
-The RDK X5 performs navigation and sensory calculations (e.g. AI pose detection). Meanwhile, ESP32 handles motor control and converts movement commands into quadruped locomotion. Finally, ESP32C3 handles Joystick/Lidar inputs and forwards that datas to RDK X5.
+For Navigation and Mapping pipeline, RDK X5 performs most of the navigation planning. Meanwhile, both ESP32 and ESP32-C3 handles more of low-level functionalities, with: 
+ - ESP32 taking responsibility for robot motion control and status publishing.
+ - ESP32-C3 taking responsibility for LiDAR inputs and optional Joystick controls.
 
-See [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) for the complete system design, ROS 2 interfaces, compute allocation and failure handling.
+For Perception, however, Raspberry Pi Zero 2W takes on the intensive task of receiving AI Camera streams and forwarding it via IP web stream to RDK. RDK X5 would then run custom python program fit with YOLOv8m Pose Detection pipeline.
+
+A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md)
 
 ## Hardware
 
