@@ -367,8 +367,8 @@ source ~/uros_ws/install/local_setup.bash
 ros2 run tf2_ros static_transform_publisher 0 0 0 0 0 0 base_link laser_frame
 ```
 
-### 4.2 RF2O for Conversion of LaserScan to /Odom (Mapping)
-Odom is required for Localization and Navigation as it tells where is the robot right now. Keep in mind and make sure this part have no errors as it the most **important** part yet.
+### 4.2 RF2O for Conversion of LaserScan to /Odom (Mapping only)
+Odom is required for Localization and Navigation as it tells where is the robot right now. Keep in mind and make sure this part have no errors as it the most **important** part yet. Verify your /scan_stamp actually exist
 ```bash
 #Define RF2O parameters
 cat > rf2o.yaml <<'EOF'
@@ -477,7 +477,43 @@ ros2 run nav2_map_server map_saver_cli \
     --ros-args -p save_map_timeout:=10000.0
 ```
 
-## 4. Navigation
+## 5. Navigation
+### 5.1 Clone Package Repository
+It is very hard and messy to rewrite all the code and directory for each part of the package in this one readme for just 1 package. That's why I decide to upload the entire package as a Repository for easy downloading for everyone and easy explaining for me. Here's the cmd lines for cloning and building the package:
+```bash
+cd Desktop
+git clone github.com/markthesuperpro/quadbot
+
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash 
+colcon build --symlink-install --packages-select quadbot
+```
+### 5.2 Start RF2O for Conversion of LaserScan to /Odom (Navigation only)
+Odom is required for Localization and Navigation as it tells where is the robot right now. Keep in mind and make sure this part have no errors as it the most **important** part yet. Verify your /scan_stamp actually exist.
+```bash
+cd Desktop
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash 
+source install/setup.bash 
+ros2 launch quadbot rf2o.launch.py
+```
+### 5.3 UDRF model
+What is URDF? Well, its short for Unified Robot Description Format, a format that allows us to easily create robot model by just using XML file. In this project, I would use about 20cmx20cmx20cm robot model base on the real estimated robot size. If you want to edit your own, you can edit the description/robot.urdf xml file and you can also follow this [super good guide](https://articulatedrobotics.xyz/tutorials/mobile-robot/concept-design/concept-urdf/) that I also uses. 
+```bash
+cd Desktop
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash 
+source install/setup.bash 
+ros2 launch quadbot URDF.launch.py
+```
+
+### 5.4 UDRF model
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
