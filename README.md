@@ -244,7 +244,8 @@ After assembling everything together, this is what it would looks like.
 |---|---|
 | [Micro-ROS-Arduino](https://github.com/markthesuperpro/micro_ros_arduino_unbloated) | latest |
 | Micro-ROS-Agent | latest-Humble |
-| ROS | Humble-latest |
+| ROS | Humble |
+| (MS200)[https://github.com/markthesuperpro/MS200] | latest |
 
 ### 2.1 Robot Motion Control Script
 As I said before, because many people use this 3D model for their project, there was many motion control script for vast amount of usage. After some research, I found a [project](https://github.com/reaneprojects-droid/Quadruped-Spider-Robot-ESP32/blob/main/control/spiderbot_main_control.ino) that use ESP32 for the exact same program. This program would later influence my script for the vast majority of the time. However, this project does not utilizes Micro-ROS-Arduino. Therefore, I summarise their script and integrate it into my Micro-ROS-Arduino wrapper and include some calibration for more stable movements. My scripts also have some extras, for example: it publishes availability everytime a new command was sent.
@@ -300,6 +301,25 @@ source /opt/tros/humble/setup.bash
 source ~/uros_ws/install/local_setup.bash
 ros2 topic pub --once /cmd_vel std_msgs/msg/String "{data: 'CMD'}"
 ```
+
+### 2.3 LiDAR Topic Script
+Now that we have a working controller. We must obtain surrounding data. For this, I use MS200 Lidar. At first, I plan for using Arduino built-in serial for this. However, its too complicate and takes up a lot of time. That's why I decide to research for a more specific way: Specific Lidar C Library. Within a day, I've stumbled upon the greatest discovery ever made. Deep inside 1 person's [project](https://github.com/Paopao1A/MicroRobot), most noticebly a person called "Paopao1A", managed to use MS200 with his ESP32! With that motivation in mind, I'd borrowed one of his/her code and turn it into a library: [MS200](https://github.com/markthesuperpro/MS200). This library allows me to use pre-set communication via serial between LiDAR and ESP32/ESP32-C3.
+
+Here's my code utilizing that library, for this project: [RDK-X5-A.Q.A.R-Stage2/src/smol_lidar.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/smol_lidar.ino)
+
+**Don't** forget to:
+ - set SSID (same as Robot Motion Control Script SSID) & PASSWORD
+ - set AGENT_IP & AGENT_PORT (PORT need to be different from the one set on Robot Motion Control Script)
+ - Install all the requirements' libraries (including [MS200](https://github.com/markthesuperpro/MS200))
+ - Adjust LiDAR HZ
+ - Ensure your wifi SSID and RDK X5 board (and the Robot Motion Control Script SSID) must be in the same network connection! (e.g. ESP32 connects Wifi1, RDK X5 must also be connected to Wifi1)
+
+#### Dev Settings
+
+##### Topics Info
+| Topic Name | Topic Type | Default/Starting Value | Subscriber/Publisher |
+|---|---|---|---|
+| /scan | sensor_msgs/Laser_scan.h | Null | Publisher |
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
