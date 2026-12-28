@@ -226,7 +226,7 @@ For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596
 </p>
 <p align="center"><sub>Figure 8 — Custom 3D Parts.</sub></p>
 
-Finally, I've made some custom 3D parts to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
+Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/Custom_3D_Parts) to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
