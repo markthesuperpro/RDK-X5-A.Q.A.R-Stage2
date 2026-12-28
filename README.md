@@ -12,18 +12,25 @@
 
 ## Project Overview
 **Target data flow:**
-##### Mapping
-`Lidar → ESP32C3 → RDK X5 → SLAM`
+```text
+[ Mapping ]
+LiDAR ──▶ ESP32-C3 ──▶ RDK X5 ──▶ SLAM
 
-##### Movements
-###### With Lidar
-`Lidar → ESP32C3 → RDK X5 → EasyNav → ESP32 → Servos`
-###### Without Lidar
-`Joystick → ESP32C3 → RDK X5 → ESP32 → Servos`
+[ Navigation: Autonomous (With LiDAR) ]
+Sensor Input      High-Level Planner      Motion Control
+LiDAR ─▶ ESP32-C3 ──▶ RDK X5 ─▶ EasyNav ──▶ ESP32 ─▶ Servos
+
+[ Navigation: Manual (Without LiDAR) ]
+Manual Input      Processing              Motion Control
+Joystick ─▶ ESP32-C3 ──▶ RDK X5 ──────────▶ ESP32 ─▶ Servos
+```
 _________________________________________________________________________________
 **Target Perception Pipeline:**
-
-`Raspberry-AI-cam → RaspberryPi-Zero-2W → RDK X5 → YOLOv8m Pose Detection → Monitoring Callback`
+```text
+[ Human Pose Detection (Fully Autonomous) ]
+                Camera Stream                          Pose Detection Stack
+RaspberryPi-AI-Camera ─▶ RaspberryPi-Zero-2W ──────────▶ RDK X5 ─▶ YOLOv8m Pose Detection
+```
 _________________________________________________________________________________
 
 The RDK X5 performs navigation and sensory calculations (e.g. AI pose detection). Meanwhile, ESP32 handles motor control and converts movement commands into quadruped locomotion. Finally, ESP32C3 handles Joystick/Lidar inputs and forwards that datas to RDK X5.
