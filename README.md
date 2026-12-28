@@ -132,55 +132,104 @@ See the Stage1_setup guide here:
 
 ## First Look
 
-This is my first ROS2 + AI integration project. Therefore, I chose to make a quadruped spider robot. However, I soon notice that I don't have time and resource enough to design everything myself, unlike university undergraduates that have all the things required. That's why, after some research, I've found a [3D robot model](https://www.thingiverse.com/thing:2204279) for my project. There were many people who also uses that model for their own projects, proving that the design actually works. 
+This is my first ROS2 + AI integration project. Therefore, I chose to make a quadruped spider robot. However, I soon notice that I don't have time and resource enough to design everything myself, unlike university undergraduates that have all the things required. That's why, after some research, I've found a [3D robot model](https://www.thingiverse.com/thing:2204279) for my project. There were many people who also uses that model for their own projects, proving that the design actually works.
 
-<img width="4080" height="2538" alt="image" src="https://github.com/user-attachments/assets/5bc61089-f664-4ff4-91f5-799c6823968f" />
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/5bc61089-f664-4ff4-91f5-799c6823968f">
+    <img src="https://github.com/user-attachments/assets/5bc61089-f664-4ff4-91f5-799c6823968f" width="850" alt="3D-printed quadruped spider robot">
+  </a>
+</p>
+<p align="center"><sub>Figure 1 — The selected 3D-printed quadruped robot model.</sub></p>
 
 The design use only SG90 hobby servos that cost only about 0.5 USD. Therefor, its a right fit for my project. Printing the model takes about 8 hours.
 
+---
+
 ## Hardware Weakpoints
 
-Even though the servos is very cheap. Different servos from different distributers made quality unpredictable. Even though plastic servos are cheap, convenient and lightweight. They are extremely fragile and can breaks easily. In fact, I once bought some servos from a seller whose gears loose before I even ran a single test. 
+Even though the servos is very cheap. Different servos from different distributers made quality unpredictable. Even though plastic servos are cheap, convenient and lightweight. They are extremely fragile and can breaks easily. In fact, I once bought some servos from a seller whose gears loose before I even ran a single test.
+
+---
 
 ## 1. Motion Control and ROS2 Connection
 
 For this project, the requirement that the motor/motion controller must fufils are:
- - Communication with RDK X5 via Micro-ROS UDP Agent
- - x12 Servo Motor Control
- - Weight Distribution
 
-After extensive research, I found that ESP32 can be use for Servo control via its GPIO pins easily with the help of its extension board. This discovery changed everything as it makes motion control easier and is also already fitted with Wifi connection capability and can easily be connected via Serial also! The pin alignment is also in the exact position for the servo pins for each legs! Therefor, no extra soldiering is required. 
+- Communication with RDK X5 via Micro-ROS UDP Agent
+- x12 Servo Motor Control
+- Weight Distribution
 
-<img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
+### ESP32 — Motor Controller
 
-However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fitting RDK X5 onto the board is just not feastable. With that information, we decided to utilise RDK instead for a much more fitting purpose. Letting ESP32 take responsibility for motion control. That is to utilise more of its precious CPU and BPU computational resources by turning it into a high level control where ESP32 and other robot components communicate directly to RDK X5. 
+After extensive research, I found that ESP32 can be use for Servo control via its GPIO pins easily with the help of its extension board. This discovery changed everything as it makes motion control easier and is also already fitted with Wifi connection capability and can easily be connected via Serial also! The pin alignment is also in the exact position for the servo pins for each legs! Therefor, no extra soldiering is required.
 
-<img width="759" height="868" alt="image" src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" />
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b">
+    <img src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" width="650" alt="ESP32 servo controller extension board">
+  </a>
+</p>
+<p align="center"><sub>Figure 2 — ESP32 board and servo-control hardware.</sub></p>
 
-Another problem is the LiDAR and Camera size. Initially, I plan to attach USB Webcam and LiDAR onto the spider robot. However, my toy-size robot can't handles that much weight and the removal of RDK make everything required to be wireless. Therefor, I decide to go with something smaller and utilise wifi. 
+### RDK X5 — High-Level Computation
 
-<img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" />
+However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fitting RDK X5 onto the board is just not feastable. With that information, we decided to utilise RDK instead for a much more fitting purpose. Letting ESP32 take responsibility for motion control. That is to utilise more of its precious CPU and BPU computational resources by turning it into a high level control where ESP32 and other robot components communicate directly to RDK X5.
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d">
+    <img src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" width="480" alt="RDK X5 and ESP32 system architecture">
+  </a>
+</p>
+<p align="center"><sub>Figure 3 — High-level control architecture using RDK X5 and ESP32.</sub></p>
+
+### Camera and LiDAR — Hardware Selection
+
+Another problem is the LiDAR and Camera size. Initially, I plan to attach USB Webcam and LiDAR onto the spider robot. However, my toy-size robot can't handles that much weight and the removal of RDK make everything required to be wireless. Therefor, I decide to go with something smaller and utilise wifi.
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262">
+    <img src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" width="650" alt="Initial camera and LiDAR hardware selection">
+  </a>
+</p>
+<p align="center"><sub>Figure 4 — Initial camera and LiDAR hardware selection.</sub></p>
+
+### Camera — Raspberry Pi Zero 2 W
 
 At first, I tried ESP32-CAM. However, high framerate came with the cost of low quality and stability. 
-Therefor, I found Raspberrypi Zero 2W with its Camera as a more costly but better quality and stable alternative. 
+Therefor, I found Raspberrypi Zero 2W with its Camera as a more costly but better quality and stable alternative.
 
-<img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" />
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24">
+    <img src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" width="650" alt="Raspberry Pi Zero 2 W camera setup">
+  </a>
+</p>
+<p align="center"><sub>Figure 5 — Raspberry Pi Zero 2 W camera setup.</sub></p>
+
+### LiDAR — MS200
 
 For LiDAR, I've found the smallest lightweight LiDAR that I can pay for (MS200). I use ESP32-C3 for recieving raw LiDAR bytes as a LiDAR node.
 
-<img width="1447" height="868" alt="image" src="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375" />
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375">
+    <img src="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375" width="750" alt="MS200 LiDAR and ESP32-C3">
+  </a>
+</p>
+<p align="center"><sub>Figure 6 — MS200 LiDAR with ESP32-C3 interface.</sub></p>
+
+### Battery and Power Regulation
 
 For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596 Regulator.
 
-<img width="2509" height="1933" alt="image" src="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278" />
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278">
+    <img src="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278" width="800" alt="LiPo battery and LM2596 voltage regulator">
+  </a>
+</p>
+<p align="center"><sub>Figure 7 — Battery and voltage-regulation hardware.</sub></p>
 
 Finally, I've made some custom 3D parts to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
-
-Hardware Weakpoints:
-LiDAR commnication with RDK. Better if Serial
 
 ## Results and Verification
 
