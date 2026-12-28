@@ -49,7 +49,7 @@ For Perception, however, Raspberry Pi Zero 2W takes on the intensive task of rec
 
 A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md)
 
-## Project Status Update!
+## Project Video Update!
 
 PlaceHolder - For now :)
 
