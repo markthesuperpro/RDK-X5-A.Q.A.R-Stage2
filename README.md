@@ -135,6 +135,7 @@ See the Stage1_setup guide here:
 This is my first ROS2 + AI integration project. Therefore, I chose to make a quadruped spider robot. However, I soon notice that I don't have time and resource enough to design everything myself, unlike university undergraduates that have all the things required. That's why, after some research, I've found a [3D robot model](https://www.thingiverse.com/thing:2204279) for my project. There were many people who also uses that model for their own projects, proving that the design actually works. 
 
 <img width="4080" height="2538" alt="image" src="https://github.com/user-attachments/assets/5bc61089-f664-4ff4-91f5-799c6823968f" />
+__________________________________________________________________________________________________
 
 The design use only SG90 hobby servos that cost only about 0.5 USD. Therefor, its a right fit for my project. Printing the model takes about 8 hours.
 
@@ -151,20 +152,24 @@ For this project, the requirement that the motor/motion controller must fufils a
 
 After extensive research, I found that ESP32 can be use for Servo control via its GPIO pins easily with the help of its extension board. This discovery changed everything as it makes motion control easier and is also already fitted with Wifi connection capability and can easily be connected via Serial also! The pin alignment is also in the exact position for the servo pins for each legs! Therefor, no extra soldiering is required. 
 
-  <img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
+<img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
+__________________________________________________________________________________________________
 
 However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fitting RDK X5 onto the board is just not feastable. With that information, we decided to utilise RDK instead for a much more fitting purpose. Letting ESP32 take responsibility for motion control. That is to utilise more of its precious CPU and BPU computational resources by turning it into a high level control where ESP32 and other robot components communicate directly to RDK X5. 
 
 <img width="759" height="868" alt="image" src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" />
+__________________________________________________________________________________________________
 
 Another problem is the LiDAR and Camera size. Initially, I plan to attach USB Webcam and LiDAR onto the spider robot. However, my toy-size robot can't handles that much weight and the removal of RDK make everything required to be wireless. Therefor, I decide to go with something smaller and utilise wifi. 
 
 <img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" />
+__________________________________________________________________________________________________
 
 At first, I tried ESP32-CAM. However, high framerate came with the cost of low quality and stability. 
 Therefor, I found Raspberrypi Zero 2W with its Camera as a more costly but better quality and stable alternative. 
 
 <img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" />
+__________________________________________________________________________________________________
 
 For LiDAR 
 
