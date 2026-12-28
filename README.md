@@ -381,7 +381,7 @@ cat > rf2o.yaml <<'EOF'
   ros__parameters:
     laser_scan_topic: /scan_stamped
     odom_topic: /odom
-    publish_tf: false
+    publish_tf: true
     base_frame_id: base_link
     odom_frame_id: odom
     init_pose_from_topic: ""
