@@ -324,6 +324,8 @@ Here's my code utilizing that library, for this project: [RDK-X5-A.Q.A.R-Stage2/
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
+# Others
+
 ## Results and Verification
 
 | Test | Configuration | Actual Result | Status |
