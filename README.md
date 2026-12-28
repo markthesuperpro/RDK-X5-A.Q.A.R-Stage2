@@ -237,7 +237,7 @@ Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK
 
 After assembling everything together, this is what it would looks like.
 
-## 2. Motion Control & Laser_Scan Software
+## 2. Motion Control & Laser_Scan Software — Challenge 1.1
 
 ### Required Dependencies
 | Dependency | Version |
@@ -347,7 +347,7 @@ ros2 topic echo /scan
 When visualizing in Rviz2 by adding topic /scan and setting fixed frame to laser_frame, you should see:
 
 ![laser_frame](evidence/laser_frame.png)
-## 3. Preparing Topics for Mapping and Navigation
+## 3. Preparing Topics for Mapping and Navigation — Challenge 1.2
 
 Keep in mind this will be used in both mapping and navigation. Real-time simulations for navigation and mapping require timestamps. However, timestamps sent from ESP32/ESP32C3 will never be accurate enough. Therefor, we use a custom python script to stamp down os time frames into /scan as /scan_stamped. 
 
@@ -360,7 +360,7 @@ ros2 run topic_tools transform /scan /scan_stamped sensor_msgs/msg/LaserScan \
 'sensor_msgs.msg.LaserScan(header=std_msgs.msg.Header(stamp=rclpy.clock.Clock().now().to_msg(), frame_id=m.header.frame_id), angle_min=m.angle_min, angle_max=m.angle_max, angle_increment=m.angle_increment, time_increment=m.time_increment, scan_time=m.scan_time, range_min=m.range_min, range_max=m.range_max, ranges=m.ranges, intensities=[])' \
 -i sensor_msgs std_msgs rclpy --wait-for-start
 ```
-## 4. Mapping
+## 4. Mapping — Challenge 1.3
 **Ensure you already have /scan_stamped in [Preparing Topics for Mapping and Navigation](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main#3-preparing-topics-for-mapping-and-navigation)**
 
 ### 4.1 Connecting Base_Link to Laser_Frame
@@ -493,7 +493,7 @@ ros2 run nav2_map_server map_saver_cli \
 
 ![map](evidence/rdk_x5.png)
 
-## 5. Navigation
+## 5. Navigation — Challenge 1.4
 ### 5.1 Clone Package Repository
 It is very hard and messy to rewrite all the code and directory for each part of the package in this one readme for just 1 package. That's why I decide to upload the entire package as a Repository for easy downloading for everyone and easy explaining for me. Here's the cmd lines for cloning and building the package:
 ```bash
