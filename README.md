@@ -38,7 +38,7 @@ See [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/b
 | Storage | microSD card | System storage and Boot Firmware |
 | ESP32 | ESP32 DEVKIT | Motor Controller |
 | ESP32C3 | ESP32C3 DEVKIT | Joystick and Lidar Inputs Forwarder |
-| RaspberryPi Zero 2W | RaberryPi-Zero-2W | Camera Inputs Streamer |
+| RaspberryPi Zero 2W | RaspberryPi-Zero-2W | Camera Inputs Streamer |
 | RaspberryPi AI Cam | Official Raspberrypi AI Cam Model | Camera Inputs Capture |
 | MS200 Lidar | MS200 Lidar | Lidar Scan for Navigation and Mapping |
 | SeeedStudio Thumb Joystick | Thumb Joystick V1.1 | Manual Joystick Inputs |
