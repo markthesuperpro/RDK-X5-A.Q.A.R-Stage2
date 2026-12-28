@@ -375,7 +375,7 @@ cat > rf2o.yaml <<'EOF'
 /**:
   ros__parameters:
     laser_scan_topic: /scan_stamped
-    odom_topic: /odom_rf2o
+    odom_topic: /odom
     publish_tf: false
     base_frame_id: base_link
     odom_frame_id: odom
@@ -393,7 +393,7 @@ ros2 run rf2o_laser_odometry rf2o_laser_odometry_node \
 ```
 
 ### 4.3 SLAM Toolbox
-Run SLAM for mapping, move the robot slowly around the room.
+After obtaining /odom, we will now use a specialized mapping algorithm in SLAM Toolbox. A package used for Mapping to create map for later Nav2 usage.
 
 ```bash
 export ROS_DOMAIN_ID=0
@@ -455,7 +455,7 @@ ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=$HOME/slam_para
 ```
 
 ### 4.4 Save Maps
-Save maps for Navigation
+Save Maps for Navigation
 ```bash
 #Install Nav2 Map Server
 Sudo apt install ros-humble-nav2-map-server
