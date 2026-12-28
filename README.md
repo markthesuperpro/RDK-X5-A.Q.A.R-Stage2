@@ -25,6 +25,7 @@ LiDAR ─▶ ESP32-C3 ──────▶ RDK X5 ─▶ EasyNav ────�
 
 
 [ Navigation: Manual (Without LiDAR) ]
+
 Manual Input                               Motion Control
 Joystick ─▶ ESP32-C3 ──▶ RDK X5 ──────────▶ ESP32 ─▶ Servos
 ```
