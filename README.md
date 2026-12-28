@@ -17,10 +17,12 @@
 
 LiDAR ──▶ ESP32-C3 ──▶ RDK X5 ──▶ SLAM
 
+
 [ Navigation: Autonomous (With LiDAR) ]
 
 Sensor Input            High-Level Planner          Motion Control
 LiDAR ─▶ ESP32-C3 ──────▶ RDK X5 ─▶ EasyNav ──────▶ ESP32 ─▶ Servos
+
 
 [ Navigation: Manual (Without LiDAR) ]
 Manual Input                               Motion Control
@@ -30,6 +32,7 @@ ________________________________________________________________________________
 **Target Perception Pipeline:**
 ```text
 [ Human Pose Detection (Fully Autonomous) ]
+
 Camera Stream                                          Pose Detection Stack
 RaspberryPi-AI-Camera ─▶ RaspberryPi-Zero-2W ──────────▶ RDK X5 ─▶ YOLOv8m Pose Detection
 ```
