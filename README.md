@@ -153,6 +153,7 @@ After extensive research, I found that ESP32 can be use for Servo control via it
 
 <img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
 
+     
 
 However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fitting RDK X5 onto the board is just not feastable. With that information, we decided to utilise RDK instead for a much more fitting purpose. Letting ESP32 take responsibility for motion control. That is to utilise more of its precious CPU and BPU computational resources by turning it into a high level control where ESP32 and other robot components communicate directly to RDK X5. 
 
