@@ -176,10 +176,10 @@ However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fi
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d">
-    <img src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" width="480" alt="RDK X5 and ESP32 system architecture">
+    <img src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" width="480" alt="Size Comparison">
   </a>
 </p>
-<p align="center"><sub>Figure 3 — High-level control architecture using RDK X5 and ESP32.</sub></p>
+<p align="center"><sub>Figure 3 — Size Comparison.</sub></p>
 
 ### Camera and LiDAR — Hardware Selection
 
@@ -187,10 +187,10 @@ Another problem is the LiDAR and Camera size. Initially, I plan to attach USB We
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262">
-    <img src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" width="650" alt="Initial camera and LiDAR hardware selection">
+    <img src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" width="650" alt="Camera and LiDAR Selection">
   </a>
 </p>
-<p align="center"><sub>Figure 4 — Initial camera and LiDAR hardware selection.</sub></p>
+<p align="center"><sub>Figure 4 — Camera and LiDAR Selection.</sub></p>
 
 ### Camera — Raspberry Pi Zero 2 W
 
@@ -227,6 +227,14 @@ For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596
 <p align="center"><sub>Figure 7 — Battery and voltage-regulation hardware.</sub></p>
 
 Finally, I've made some custom 3D parts to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278">
+    <img width="2509" height="1933" alt="image" src="https://github.com/user-attachments/assets/1834c6b1-c16e-44f8-9e2f-62f90c3afdd8" alt="Custom 3D Parts">
+  </a>
+</p>
+<p align="center"><sub>Figure 8 — Custom 3D Parts.</sub></p>
+
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
