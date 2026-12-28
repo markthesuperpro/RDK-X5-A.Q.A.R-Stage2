@@ -2,6 +2,8 @@
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&pause=1000&color=F79E5B&background=FFC6A100&vCenter=true&width=440&lines=A.Q.A.R.+A+Quadruped+Assisting+Robot)](https://git.io/typing-svg)
 
+> *Built from scratch: No AI Agents, No Premade Builts. Documentations/Guides/3D Models References Included 
+
 **Robotics Dream Keeper Challenge — Winter 2026**
 
 - **Participant:** Mark
