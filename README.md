@@ -228,6 +228,15 @@ For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596
 
 Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/Custom_3D_Parts) to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
 
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/dcb174c5-605c-455d-a770-98eb691ccf55">
+    <img width="800" alt="Final Robot Design" src="https://github.com/user-attachments/assets/dcb174c5-605c-455d-a770-98eb691ccf55" />
+  </a>
+</p>
+<p align="center"><sub>Figure 9 — Final Robot Design.</sub></p>
+
+After assembling everything together, this is what it would looks like.
+
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
