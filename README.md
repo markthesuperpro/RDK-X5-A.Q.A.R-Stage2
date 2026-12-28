@@ -151,9 +151,7 @@ For this project, the requirement that the motor/motion controller must fufils a
 
 After extensive research, I found that ESP32 can be use for Servo control via its GPIO pins easily with the help of its extension board. This discovery changed everything as it makes motion control easier and is also already fitted with Wifi connection capability and can easily be connected via Serial also! The pin alignment is also in the exact position for the servo pins for each legs! Therefor, no extra soldiering is required. 
 
-<img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
-
-     
+  <img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
 
 However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fitting RDK X5 onto the board is just not feastable. With that information, we decided to utilise RDK instead for a much more fitting purpose. Letting ESP32 take responsibility for motion control. That is to utilise more of its precious CPU and BPU computational resources by turning it into a high level control where ESP32 and other robot components communicate directly to RDK X5. 
 
