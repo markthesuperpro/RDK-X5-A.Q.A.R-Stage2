@@ -129,7 +129,7 @@ See the Stage1_setup guide here:
 # Stage 3 — Launch
 
 STOP:
-Ctrl-C. Programs can automatically adjust again on startup
+Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
 ## Results and Verification
 
