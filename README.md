@@ -540,6 +540,9 @@ source ~/uros_ws/install/local_setup.bash
 source ~/ros2_ws/install/setup.bash 
 ros2 run joint_state_publisher_gui joint_state_publisher_gui
 ```
+| ![Without Joint Publisher](evidence/Without_Joint_Publisher.png) | ![With Joint Publisher](evidence/With_Joint_Publisher.png) |
+| :---: | :---: |
+| **Without Joint Publisher** | **With Joint Publisher** |
 
 ### 5.5 EasyNav Setup
 Since I'm a middle school student, Nav2 is a very big obstacle to me. Even with the default starting configuration, it makes my brain explode by just the amounts of configurations it has. Therefor, I decide to use [EasyNav](https://easynavigation.github.io/0.5.0/), which is so much practical and simpler than Nav2.
