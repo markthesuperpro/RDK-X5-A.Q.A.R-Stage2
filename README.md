@@ -397,6 +397,9 @@ ros2 run rf2o_laser_odometry rf2o_laser_odometry_node \
   --ros-args --params-file ~/rf2o.yaml
 ```
 
+In Rviz2, you should see when you set fixed frame to base_link:
+![odom_mapping](evidence/odom_mapping.png)
+
 ### 4.3 SLAM Toolbox
 After obtaining /odom, we will now use a specialized mapping algorithm in SLAM Toolbox. A package used for Mapping to create map for later Nav2 usage.
 
