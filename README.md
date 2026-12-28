@@ -135,23 +135,19 @@ Ctrl-C. Programs can automatically adjust again on startup. There is no safety i
 
 | Test | Configuration | Actual Result | Status |
 |---|---|---|---|
-| System boot | - | System boot successfully | ok. |
-| Network / SSH | Enabled | Successful SSH | working. |
-| Sensor | Webcam connected | Can transmit Photo and Video | working. |
-| AI inference (#TODO) | N/A | N/A | N/A |
-| Actuator | Enabled | Working, 90 degree test and calibration test yeild great result. | working. |
+| Camera Stream Connection | Camera Latency Test - ok. | COMPLETE |
+| AI inference | YOLOv8m + BPU | 10-15 FPS when detected, 30 FPS when Idle | COMPLETE |
+| Actuator | - | 90 degree calibration. | COMPLETE |
 
-### Performance Measurements (#TODO)
+### Performance Measurements
 
 | Metric | Measurement | Test Conditions |
 |---|---|---|
-| Inference latency | N/A | - |
-| Inference throughput | N/A | - |
-| CPU utilization | N/A | - |
-| BPU utilization | N/A | - |
-| Memory usage | N/A | - |
-| Temperature | N/A | - |
-| Power consumption | N/A | - |
+| CPU utilization | 30% | System Idle |
+| BPU utilization | 30% | YOLOv8m Pose Detection |
+| Memory usage | Memory Usage 60%, 3.09GiB/6GiB  | Navigation Idle |
+| Temperature | 20°C | System Idle |
+| Power consumption | 5 Volts 5 Amps | System Idle |
 
 ### Additional Evidence
 
