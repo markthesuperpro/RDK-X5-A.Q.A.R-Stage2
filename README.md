@@ -14,21 +14,23 @@
 **Target data flow:**
 ```text
 [ Mapping ]
+
 LiDAR ──▶ ESP32-C3 ──▶ RDK X5 ──▶ SLAM
 
 [ Navigation: Autonomous (With LiDAR) ]
-Sensor Input      High-Level Planner      Motion Control
-LiDAR ─▶ ESP32-C3 ──▶ RDK X5 ─▶ EasyNav ──▶ ESP32 ─▶ Servos
+
+Sensor Input            High-Level Planner          Motion Control
+LiDAR ─▶ ESP32-C3 ──────▶ RDK X5 ─▶ EasyNav ──────▶ ESP32 ─▶ Servos
 
 [ Navigation: Manual (Without LiDAR) ]
-Manual Input      Processing              Motion Control
+Manual Input                               Motion Control
 Joystick ─▶ ESP32-C3 ──▶ RDK X5 ──────────▶ ESP32 ─▶ Servos
 ```
 _________________________________________________________________________________
 **Target Perception Pipeline:**
 ```text
 [ Human Pose Detection (Fully Autonomous) ]
-                Camera Stream                          Pose Detection Stack
+Camera Stream                                          Pose Detection Stack
 RaspberryPi-AI-Camera ─▶ RaspberryPi-Zero-2W ──────────▶ RDK X5 ─▶ YOLOv8m Pose Detection
 ```
 _________________________________________________________________________________
