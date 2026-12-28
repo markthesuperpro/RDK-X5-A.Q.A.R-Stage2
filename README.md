@@ -6,7 +6,7 @@
 
 **Robotics Dream Keeper Challenge — Winter 2026**
 
-- **Participant:** Mark Charukit Thummawuttikul
+- **Participant:** Mark
 - **Project:** RDK X5-Autonomous-Quadruped-Monitoring-Robot
 - **Current stage:** Stage 3 — Launch
 - **Hardware:** D-Robotics RDK X5 + ESP32 + ESP32-C3 + RaspberryPi-Zero-2W
