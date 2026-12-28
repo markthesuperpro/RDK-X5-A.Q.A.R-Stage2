@@ -242,7 +242,7 @@ After assembling everything together, this is what it would looks like.
 ### 1.Robot Motion Control Script
 As I said before, because many people use this 3D model for their project, there was many motion control script for vast amount of usage. After some research, I found a [project](https://github.com/reaneprojects-droid/Quadruped-Spider-Robot-ESP32/blob/main/control/spiderbot_main_control.ino) that use ESP32 for the exact same program. This program would later influence my script for the vast majority of the time. However, this project does not utilizes Micro-ROS-Arduino. Therefore, I summarise their script and integrate it into my Micro-ROS-Arduino wrapper and include some calibration for more stable movements. 
 
-Here's my code, don't forget to change SSID,PASSWORD,AGENT_IP,AGENT_PORT, and install all the requirements: [CODE](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/spiderbot.ino)
+Here's my code, don't forget to change SSID,PASSWORD,AGENT_IP,AGENT_PORT, and install all the requirements: [RDK-X5-A.Q.A.R-Stage2/src/spiderbot.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/spiderbot.ino)
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
