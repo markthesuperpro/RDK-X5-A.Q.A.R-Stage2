@@ -145,11 +145,28 @@ Even though the servos is very cheap. Different servos from different distribute
 ## 1. Motion Control and ROS2 Connection
 
 For this project, the requirement that the motor/motion controller must fufils are:
- - Communication with RDK X5 via ROS2
+ - Communication with RDK X5 via Micro-ROS UDP Agent
  - x12 Servo Motor Control
  - Weight Distribution
 
+After extensive research, I found that ESP32 can be use for Servo control via its GPIO pins easily with the help of its extension board. This discovery changed everything as it makes motion control easier and is also already fitted with Wifi connection capability and can easily be connected via Serial also! The pin alignment is also in the exact position for the servo pins for each legs! Therefor, no extra soldiering is required. 
 
+<img width="2095" height="1687" alt="image" src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" />
+
+However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fitting RDK X5 onto the board is just not feastable. With that information, we decided to utilise RDK instead for a much more fitting purpose. Letting ESP32 take responsibility for motion control. That is to utilise more of its precious CPU and BPU computational resources by turning it into a high level control where ESP32 and other robot components communicate directly to RDK X5. 
+
+<img width="759" height="868" alt="image" src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" />
+
+Another problem is the LiDAR and Camera size. Initially, I plan to attach USB Webcam and LiDAR onto the spider robot. However, my toy-size robot can't handles that much weight and the removal of RDK make everything required to be wireless. Therefor, I decide to go with something smaller and utilise wifi. 
+
+<img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" />
+
+At first, I tried ESP32-CAM. However, high framerate came with the cost of low quality and stability. 
+Therefor, I found Raspberrypi Zero 2W with its Camera as a more costly but better quality and stable alternative. 
+
+<img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" />
+
+For LiDAR 
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
