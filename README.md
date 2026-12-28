@@ -462,6 +462,10 @@ EOF
 ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=$HOME/slam_params.yaml
 ```
 
+In Rviz2, you should see (fixed frame as map):
+
+![SLAM_mapping](evidence/SLAM_mapping.png)
+
 ### 4.4 Save Maps
 Save Maps for Navigation
 ```bash
