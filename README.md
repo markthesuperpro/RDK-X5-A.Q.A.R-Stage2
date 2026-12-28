@@ -478,6 +478,7 @@ ros2 run nav2_map_server map_saver_cli \
 ```
 
 **You should get something like this:**
+
 ![map](evidence/rdk_x5.png)
 
 ## 5. Navigation
