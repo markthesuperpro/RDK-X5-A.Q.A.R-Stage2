@@ -549,7 +549,7 @@ cd Desktop
 source install/setup.bash 
 ros2 run easynav_system system_main --ros-args --params-file  /home/sunrise/Desktop/quadbot/rdk_x5.params.yaml
 ```
-### 5.6 EasyNav Controller Bridge
+### 5.7 EasyNav Controller Bridge
 We now have Easynav, URDF, R2FO running. However, how do we get the robot to follow the plan path? Well, first we need to know what is /cmd_vel. /cmd_vel consists of 6 velocity datas: linear.x, linear.y, linear.z, angular.x, angular.y, angular.z. However, because our robot can't fly or climb: linear.z, angular.x, and angular.y is always 0.0. Luckily, I've created a python script that reads linear.x,linear.y and angular.z and translates it to FORWARD, LEFT, RIGHT commands so you don't need to do it yourself. This is also the part where the /esp/availability topic will be used as boolean to check the robot status between each sending of data:
 
 ```bash
