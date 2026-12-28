@@ -165,10 +165,10 @@ After extensive research, I found that ESP32 can be use for Servo control via it
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b">
-    <img src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" width="650" alt="ESP32 servo controller extension board">
+    <img src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" width="650" alt="Size Comparison">
   </a>
 </p>
-<p align="center"><sub>Figure 2 — ESP32 board and servo-control hardware.</sub></p>
+<p align="center"><sub>Figure 2 — Size Comparison.</sub></p>
 
 ### RDK X5 — High-Level Computation
 
@@ -176,10 +176,10 @@ However, when comparing RDK X5 with the printed 3D robot, it dawns on me that fi
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d">
-    <img src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" width="480" alt="Size Comparison">
+    <img src="https://github.com/user-attachments/assets/22762da4-2b5c-4089-950e-23227d87274d" width="480" alt="Camera and LiDAR Selection">
   </a>
 </p>
-<p align="center"><sub>Figure 3 — Size Comparison.</sub></p>
+<p align="center"><sub>Figure 3 — Camera and LiDAR Selection.</sub></p>
 
 ### Camera and LiDAR — Hardware Selection
 
@@ -187,10 +187,10 @@ Another problem is the LiDAR and Camera size. Initially, I plan to attach USB We
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262">
-    <img src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" width="650" alt="Camera and LiDAR Selection">
+    <img src="https://github.com/user-attachments/assets/09064593-d126-4698-8462-65612100b262" width="650" alt="Raspberry Pi Zero 2 W camera setup">
   </a>
 </p>
-<p align="center"><sub>Figure 4 — Camera and LiDAR Selection.</sub></p>
+<p align="center"><sub>Figure 4 — Raspberry Pi Zero 2 W camera setup.</sub></p>
 
 ### Camera — Raspberry Pi Zero 2 W
 
@@ -199,10 +199,10 @@ Therefor, I found Raspberrypi Zero 2W with its Camera as a more costly but bette
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24">
-    <img src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" width="650" alt="Raspberry Pi Zero 2 W camera setup">
+    <img src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" width="650" alt="MS200 LiDAR and ESP32-C3">
   </a>
 </p>
-<p align="center"><sub>Figure 5 — Raspberry Pi Zero 2 W camera setup.</sub></p>
+<p align="center"><sub>Figure 5 — MS200 LiDAR with ESP32-C3 interface.</sub></p>
 
 ### LiDAR — MS200
 
@@ -210,10 +210,10 @@ For LiDAR, I've found the smallest lightweight LiDAR that I can pay for (MS200).
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375">
-    <img src="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375" width="750" alt="MS200 LiDAR and ESP32-C3">
+    <img src="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375" width="750" alt="LiPo battery and LM2596 voltage regulator">
   </a>
 </p>
-<p align="center"><sub>Figure 6 — MS200 LiDAR with ESP32-C3 interface.</sub></p>
+<p align="center"><sub>Figure 6 — Battery and voltage-regulation hardware.</sub></p>
 
 ### Battery and Power Regulation
 
@@ -221,20 +221,12 @@ For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278">
-    <img src="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278" width="800" alt="LiPo battery and LM2596 voltage regulator">
-  </a>
-</p>
-<p align="center"><sub>Figure 7 — Battery and voltage-regulation hardware.</sub></p>
-
-Finally, I've made some custom 3D parts to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
-
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278">
-    <img width="2509" height="1933" alt="image" src="https://github.com/user-attachments/assets/1834c6b1-c16e-44f8-9e2f-62f90c3afdd8" alt="Custom 3D Parts">
+    <img src="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278" width="800" alt="Custom 3D Parts">
   </a>
 </p>
 <p align="center"><sub>Figure 8 — Custom 3D Parts.</sub></p>
 
+Finally, I've made some custom 3D parts to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
