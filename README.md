@@ -239,11 +239,67 @@ After assembling everything together, this is what it would looks like.
 
 ## 2. Motion Control Software
 
-### Robot Motion Control Script
-As I said before, because many people use this 3D model for their project, there was many motion control script for vast amount of usage. After some research, I found a [project](https://github.com/reaneprojects-droid/Quadruped-Spider-Robot-ESP32/blob/main/control/spiderbot_main_control.ino) that use ESP32 for the exact same program. This program would later influence my script for the vast majority of the time. However, this project does not utilizes Micro-ROS-Arduino. Therefore, I summarise their script and integrate it into my Micro-ROS-Arduino wrapper and include some calibration for more stable movements. 
+### Required Dependencies
+| Dependency | Version |
+|---|---|
+| [Micro-ROS-Arduino](https://github.com/markthesuperpro/micro_ros_arduino_unbloated) | latest |
+| Micro-ROS-Agent | latest-Humble |
+| ROS | Humble-latest |
 
-Here's my code. **Don't** forget to change SSID,PASSWORD,AGENT_IP,AGENT_PORT, and install all the requirements' libraries:                                                                                          
-[RDK-X5-A.Q.A.R-Stage2/src/spiderbot.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/spiderbot.ino)
+### 2.1 Robot Motion Control Script
+As I said before, because many people use this 3D model for their project, there was many motion control script for vast amount of usage. After some research, I found a [project](https://github.com/reaneprojects-droid/Quadruped-Spider-Robot-ESP32/blob/main/control/spiderbot_main_control.ino) that use ESP32 for the exact same program. This program would later influence my script for the vast majority of the time. However, this project does not utilizes Micro-ROS-Arduino. Therefore, I summarise their script and integrate it into my Micro-ROS-Arduino wrapper and include some calibration for more stable movements. My scripts also have some extras, for example: it publishes availability everytime a new command was sent.
+
+Here's my code: [RDK-X5-A.Q.A.R-Stage2/src/spiderbot.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/spiderbot.ino)
+
+**Don't** forget to:
+ - set SSID & PASSWORD
+ - set AGENT_IP & AGENT_PORT
+ - Install all the requirements' libraries
+ - Adjust Calibrations
+ - Ensure your wifi SSID and RDK X5 board must be in the same network connection! (e.g. ESP32 connects Wifi1, RDK X5 must also be connected to Wifi1)
+
+#### Dev Settings
+
+##### Topics Info
+| Topic Name | Topic Type | Default/Starting Value | Subscriber/Publisher |
+|---|---|---|---|
+| /cmd_str | std_msgs/String | Null | Subscriber |
+| /esp32/availability | std_msgs/Bool | True | Publisher |
+
+### 2.2 Robot Motion Micro-ROS-Agent (Receiver Side)
+We had now set up the reciever side of the Controller, which is the ESP32 itself. Now, to make it actually recieve commands from us, we must set up an agent running everytime we want to use it:
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+ros2 run micro_ros_agent micro_ros_agent udp4 --port ${YOUR PORT} -v6
+```
+Replace ${YOUR PORT} with the port you put in the Robot Motion Control Script.
+
+#### Sanity Check
+To test that "your" script actually work you can run this in a second terminal:
+
+##### Available Commands
+| CMD |
+|---|
+| FORWARD |
+| RIGHT |
+| LEFT |
+| BACKWARD |
+| STAND |
+| SIT |
+
+Replace 'CMD' with the Available Commands above, don't forget the quotes. 
+
+EX:
+ros2 topic pub --once /cmd_vel std_msgs/msg/String "{data: 'FORWARD'}"
+
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+ros2 topic pub --once /cmd_vel std_msgs/msg/String "{data: 'CMD'}"
+```
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
