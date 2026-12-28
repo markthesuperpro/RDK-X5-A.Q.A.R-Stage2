@@ -245,7 +245,7 @@ After assembling everything together, this is what it would looks like.
 | [Micro-ROS-Arduino](https://github.com/markthesuperpro/micro_ros_arduino_unbloated) | latest |
 | Micro-ROS-Agent | latest-Humble |
 | ROS | Humble |
-| (MS200)[https://github.com/markthesuperpro/MS200] | latest |
+| [MS200](https://github.com/markthesuperpro/MS200) | latest |
 | rf2o_laser_odometry | latest build |
 | ros-humble-slam-toolbox | latest build |
 | ros-humble-nav2-map-server | latest build |
