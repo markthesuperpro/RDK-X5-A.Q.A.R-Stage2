@@ -165,10 +165,10 @@ After extensive research, I found that ESP32 can be use for Servo control via it
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b">
-    <img src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" width="650" alt="Size Comparison">
+    <img src="https://github.com/user-attachments/assets/6272fa14-61de-4155-a7c0-0dd76744072b" width="650" alt="ESP32 and Its Extension Board">
   </a>
 </p>
-<p align="center"><sub>Figure 2 — Size Comparison.</sub></p>
+<p align="center"><sub>Figure 2 — ESP32 and Its Extension Board.</sub></p>
 
 ### RDK X5 — High-Level Computation
 
