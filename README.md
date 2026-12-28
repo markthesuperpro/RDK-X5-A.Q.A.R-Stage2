@@ -513,7 +513,91 @@ source install/setup.bash
 ros2 launch quadbot URDF.launch.py
 ```
 
-### 5.4 UDRF model
+### 5.4 Joint State Publisher
+In RVIZ2, joints aren't visualized properly. Therefor, we must run joint state publisher package to fix this problem. 
+```bash
+sudo apt install ros-humble-joint-state-publisher-gui
+
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash 
+ros2 run joint_state_publisher_gui joint_state_publisher_gui
+```
+
+### 5.5 EasyNav Setup
+Since I'm a middle school student, Nav2 is a very big obstacle to me. Even with the default starting configuration, it makes my brain explode by just the amounts of configurations it has. Therefor, I decide to use [EasyNav](https://easynavigation.github.io/0.5.0/), which is so much practical and simpler than Nav2.
+```bash
+sudo apt install ros-humble-easynav \
+  ros-humble-easynav-costmap-maps-manager \
+  ros-humble-easynav-costmap-localizer \
+  ros-humble-easynav-costmap-planner \
+  ros-humble-easynav-regulated-pp-controller
+
+#localizer required for this configuration
+sudo apt install ros-humble-easynav-mhamcl-localizer
+```
+
+### 5.6 EasyNav Bringup
+EasyNav Bringup is just like Nav2 Bringup, however its much easier to read. It run the localizer, planner, navigator and map manager in one
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/ros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+cd Desktop
+source install/setup.bash 
+ros2 run easynav_system system_main --ros-args --params-file  /home/sunrise/Desktop/quadbot/rdk_x5.params.yaml
+```
+### 5.6 EasyNav Controller Bridge
+We now have Easynav, URDF, R2FO running. However, how do we get the robot to follow the plan path? Well, first we need to know what is /cmd_vel. /cmd_vel consists of 6 velocity datas: linear.x, linear.y, linear.z, angular.x, angular.y, angular.z. However, because our robot can't fly or climb: linear.z, angular.x, and angular.y is always 0.0. Luckily, I've created a python script that reads linear.x,linear.y and angular.z and translates it to FORWARD, LEFT, RIGHT commands so you don't need to do it yourself. This is also the part where the /esp/availability topic will be used as boolean to check the robot status between each sending of data:
+
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/ros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+cd Desktop
+source install/setup.bash 
+python3 /quadbot/launch/vel2txt.py
+```
+After this, you can go into rviz2 (command down below, in second terminal) and explore your would by selecting 2D Goal Pose. 
+
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/ros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+rviz2
+```
+
+#### However, what if you want the robot to patrol accross waypoints?
+Well, I've actually had some problems with that. EasyNav expose goalmanangerpy as a python library for setting waypoints. However, I've always encounters errors using it. Therefor, I decide to use Nav2 simple commander for setting the waypoints and use Easynav Nav2 bridge for EasyNav connection. It was a great success.
+
+Terminal 1 (bridge):
+```bash
+#Install nav2 simple commander
+sudo apt install ros-humble-nav2-simple-commander 
+
+#Install Easynav Nav2 bridge
+sudo apt install ros-humble-easynav-nav2-bridge
+
+#Run the bridge
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+ros2 run easynav_nav2_bridge nav2_bridge_main
+```
+
+Terminal 2 (Waypoint Publisher):
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+cd Desktop
+source install/setup.bash 
+python3 /quadbot/launch/patrolling_node.py
+```
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
