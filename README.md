@@ -135,7 +135,7 @@ Ctrl-C. Programs can automatically adjust again on startup. There is no safety i
 
 | Test | Configuration | Actual Result | Status |
 |---|---|---|---|
-| Camera Stream Connection | Camera Latency Test - ok. | COMPLETE |
+| Camera Stream Connection | Camera Latency Test - ok. | 10-30 FPS | COMPLETE |
 | AI inference | YOLOv8m + BPU | 10-15 FPS when detected, 30 FPS when Idle | COMPLETE |
 | Actuator | - | 90 degree calibration. | COMPLETE |
 
