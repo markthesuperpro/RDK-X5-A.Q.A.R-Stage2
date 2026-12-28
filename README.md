@@ -130,6 +130,10 @@ See the Stage1_setup guide here:
 
 # Stage 3 — Launch
 
+## First Look
+
+This is my first ROS2 + AI integration project. Therefore, I chose to make a quadruped spider robot. However, I soon notice that I don't have time and resource enough to design everything myself, unlike university undergraduates that have all the things required. That's why, after some research, I've found a [3D robot model](https://www.thingiverse.com/thing:2204279) for my project. There were many people who also uses that model for their own projects, proving that the design actually works. 
+
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
