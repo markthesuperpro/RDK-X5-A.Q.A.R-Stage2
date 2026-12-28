@@ -138,6 +138,19 @@ This is my first ROS2 + AI integration project. Therefore, I chose to make a qua
 
 The design use only SG90 hobby servos that cost only about 0.5 USD. Therefor, its a right fit for my project. Printing the model takes about 8 hours.
 
+## Hardware Weakpoints
+
+Even though the servos is very cheap. Different servos from different distributers made quality unpredictable. Even though plastic servos are cheap, convenient and lightweight. They are extremely fragile and can breaks easily. In fact, I once bought some servos from a seller whose gears loose before I even ran a single test. 
+
+## 1. Motion Control and ROS2 Connection
+
+For this project, the requirement that the motor/motion controller must fufils are:
+ - Communication with RDK X5 via ROS2
+ - x12 Servo Motor Control
+ - Weight Distribution
+
+
+
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
