@@ -166,7 +166,15 @@ Therefor, I found Raspberrypi Zero 2W with its Camera as a more costly but bette
 
 <img width="1157" height="868" alt="image" src="https://github.com/user-attachments/assets/38ba8feb-a5a1-40b9-962b-e361b0afcc24" />
 
-For LiDAR 
+For LiDAR, I've found the smallest lightweight LiDAR that I can pay for (MS200). I use ESP32-C3 for recieving raw LiDAR bytes as a LiDAR node.
+
+<img width="1447" height="868" alt="image" src="https://github.com/user-attachments/assets/b9a42447-1989-4835-b3d3-8fb41ef6c375" />
+
+For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596 Regulator.
+
+<img width="2509" height="1933" alt="image" src="https://github.com/user-attachments/assets/1636bf5e-1917-47ba-bef0-e5522ae03278" />
+
+Finally, I've made some custom 3D parts to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
