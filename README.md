@@ -133,6 +133,9 @@ See the Stage1_setup guide here:
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
+Hardware Weakpoints:
+LiDAR commnication with RDK. Better if Serial
+
 ## Results and Verification
 
 | Test | Configuration | Actual Result | Status |
