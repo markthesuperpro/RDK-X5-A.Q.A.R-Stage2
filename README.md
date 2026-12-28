@@ -321,6 +321,25 @@ Here's my code utilizing that library, for this project: [RDK-X5-A.Q.A.R-Stage2/
 |---|---|---|---|
 | /scan | sensor_msgs/Laser_scan.h | Null | Publisher |
 
+### 2.4 LiDAR Micro-ROS-Agent (Receiver Side)
+This is just like when you run Robot Motion Micro-ROS-Agent, the only differency is the port of the Agent and the sanity check.
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+ros2 run micro_ros_agent micro_ros_agent udp4 --port ${YOUR PORT} -v6
+```
+Replace ${YOUR PORT} with the port you put in the LiDAR Topic Script.
+
+#### Sanity Check
+To test that "your" LiDAR script actually work you can run this in a second terminal:
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+ros2 topic echo /scan
+```
+
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
