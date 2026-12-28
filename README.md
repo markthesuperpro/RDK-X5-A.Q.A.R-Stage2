@@ -49,33 +49,27 @@ For Perception, however, Raspberry Pi Zero 2W takes on the intensive task of rec
 
 A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md)
 
+## Project Status Update!
+
+PlaceHolder - For now :)
+
 ## Hardware
 
 | Component | Model / Specification | Purpose |
 |---|---|---|
-| Development board | D-Robotics RDK X5 | Main computing platform |
-| Storage | microSD card | System storage and Boot Firmware |
-| ESP32 | ESP32 DEVKIT | Motor Controller |
-| ESP32C3 | ESP32C3 DEVKIT | Joystick and Lidar Inputs Forwarder |
-| RaspberryPi Zero 2W | RaspberryPi-Zero-2W | Camera Inputs Streamer |
-| RaspberryPi AI Cam | Official Raspberrypi AI Cam Model | Camera Inputs Capture |
-| MS200 Lidar | MS200 Lidar | Lidar Scan for Navigation and Mapping |
+| Development board | D-Robotics RDK X5 | Main Computing Hardware |
+| Storage | microSD card | System storage and boot firmware |
+| ESP32 | ESP32 DEVKIT | Motor Controll |
+| ESP32 Expansion Board | - | Easy Servo pins Attachments |
+| ESP32C3 | ESP32C3 DEVKIT | LiDAR and Joystick (optional) Forwarder |
+| RaspberryPi Zero 2W | RaspberryPi-Zero-2W | MJPEG Stream Hardware |
+| RaspberryPi Camera | - | Camera Capture |
+| MS200 Lidar | - | LiDAR for Navigation and Mapping |
 | SeeedStudio Thumb Joystick | Thumb Joystick V1.1 | Manual Joystick Inputs |
 | 3D Parts (for robot) | PETG | Robot foundations |
-| Servo Motors | MicroServo motors | Robot movement |
-
-### Hardware Setup
-
-![Hardware setup](evidence/hardware.png)
-*stage 3*
-
-**Connection details:**
-| Component | Connection | Purpose |
-|---|---|---|
-| MicroSD card | MicroSD card port | System storage and Boot Firmware |
-| ESP32 | UDP | Motor Controller |
-| USB power supply cable | USB cable + Adapter | Charging RDK |
-
+| Step-down Regulator | LM2596 | Battery Regulator |
+| LIPO Battery | 7.4 Volts 1500 mAh | Robot Battery |
+| Servo Motors (x12 - Motion , x3 Camera Pan/Tilt) | MicroServo motors | Robot movement |
 
 ## Tested Software Environment
 
@@ -87,11 +81,16 @@ A.Q.A.R. is built for extended monitoring and assistance, combining efficient pa
 | CPU architecture | aarch64 |
 | Python | 3.15.2 |
 | ROS 2 | Humble |
-| SLAM | TBD |
+| SLAM | 2.6.10-1jammy.20261124.024826 |
 | Nav Firmware | EasyNav-Humble |
-| Other dependencies | ffmpeg* |
+| Other dependencies | ffmpeg, micro_ros_agent, ros-humble-topic-tools, ros-humble-slam-toolbox, ros-humble-ros-gz, rf2o_laser_odometry, ros-humble-joint-state-publisher-gui, ros-humble-nav2-simple-commander, ros-humble-easynav-nav2-bridge |
 
-# Stage 1 - Ignite
+# Stage 1 - Ignite - (Deprecated)
+
+> [!WARNING]
+> ### This setup is deprecated. Please follow the latest updates on [Stage 3](placeholder link).
+
+__________________________________________________________________________________________________
 
 ### Architecture Explanation
 
@@ -120,8 +119,6 @@ See the Stage1_setup guide here:
 
 # Stage 2 — Build
 
-The next step is to start connecting each of the components and wrapping things up.
-
 |Document|Description|
 |--------|-----------|
 | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/PROPOSAL.md) | Concepts, Intended Use, Solutions, Progress Status, etc. |
@@ -129,10 +126,7 @@ The next step is to start connecting each of the components and wrapping things 
 | [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md) | Tasks milestones |
 | [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/docs/ENGINEERING_PLAN.md) | BOM, Five Risks, Repo structure |
 
-https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2
 ## Results and Verification
-
-Record actual observations from your experiments.
 
 | Test | Configuration | Actual Result | Status |
 |---|---|---|---|
@@ -143,8 +137,6 @@ Record actual observations from your experiments.
 | Actuator | Enabled | Working, 90 degree test and calibration test yeild great result. | working. |
 
 ### Performance Measurements (#TODO)
-
-Only include measurements you have actually taken.
 
 | Metric | Measurement | Test Conditions |
 |---|---|---|
@@ -188,3 +180,5 @@ Third-party components remain subject to their respective licenses.
 - [Official Challenge Repository](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter)
 - [Project Showcase](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md)
 - [Community Update](https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1565947368782831757)
+
+To anyone using any dependencies or have any question, you can contact me here :) : markthepro77@gmail.com
