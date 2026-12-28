@@ -237,7 +237,7 @@ Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK
 
 After assembling everything together, this is what it would looks like.
 
-## 2. Motion Control Software
+## 2. Motion Control & Laser_Scan Software
 
 ### Required Dependencies
 | Dependency | Version |
@@ -246,6 +246,9 @@ After assembling everything together, this is what it would looks like.
 | Micro-ROS-Agent | latest-Humble |
 | ROS | Humble |
 | (MS200)[https://github.com/markthesuperpro/MS200] | latest |
+| rf2o_laser_odometry | latest build |
+| ros-humble-slam-toolbox | latest build |
+| ros-humble-nav2-map-server | latest build |
 
 ### 2.1 Robot Motion Control Script
 As I said before, because many people use this 3D model for their project, there was many motion control script for vast amount of usage. After some research, I found a [project](https://github.com/reaneprojects-droid/Quadruped-Spider-Robot-ESP32/blob/main/control/spiderbot_main_control.ino) that use ESP32 for the exact same program. This program would later influence my script for the vast majority of the time. However, this project does not utilizes Micro-ROS-Arduino. Therefore, I summarise their script and integrate it into my Micro-ROS-Arduino wrapper and include some calibration for more stable movements. My scripts also have some extras, for example: it publishes availability everytime a new command was sent.
@@ -339,6 +342,143 @@ source /opt/tros/humble/setup.bash
 source ~/uros_ws/install/local_setup.bash
 ros2 topic echo /scan
 ```
+## 3. Preparing Topics for Mapping and Navigation
+
+### 3.1 Stamping OS time to /scan_stamped
+Keep in mind this will be used in both mapping and navigation. Real-time simulations for navigation and mapping require timestamps. However, timestamps sent from ESP32/ESP32C3 will never be accurate enough. Therefor, we use a custom python script to stamp down os time frames into /scan as /scan_stamped. 
+
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+ros2 run topic_tools transform /scan /scan_stamped sensor_msgs/msg/LaserScan \
+'sensor_msgs.msg.LaserScan(header=std_msgs.msg.Header(stamp=rclpy.clock.Clock().now().to_msg(), frame_id=m.header.frame_id), angle_min=m.angle_min, angle_max=m.angle_max, angle_increment=m.angle_increment, time_increment=m.time_increment, scan_time=m.scan_time, range_min=m.range_min, range_max=m.range_max, ranges=m.ranges, intensities=[])' \
+-i sensor_msgs std_msgs rclpy --wait-for-start
+```
+## 4. Mapping
+**Ensure you already have /scan_stamped in [Preparing Topics for Mapping and Navigation](placeholder)**
+
+### 4.1 Connecting Base_Link to Laser_Frame
+This can make mapping easier as there will be less instability
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+ros2 run tf2_ros static_transform_publisher 0 0 0 0 0 0 base_link laser_frame
+```
+
+### 4.2 RF2O for Conversion of LaserScan to /Odom (Mapping)
+Odom is required for Localization and Navigation as it tells where is the robot right now. Keep in mind and make sure this part have no errors as it the most **important** part yet.
+```bash
+#Define RF2O parameters
+cat > rf2o.yaml <<'EOF'
+/**:
+  ros__parameters:
+    laser_scan_topic: /scan_stamped
+    odom_topic: /odom_rf2o
+    publish_tf: false
+    base_frame_id: base_link
+    odom_frame_id: odom
+    init_pose_from_topic: ""
+    freq: 10.0
+EOF
+
+#Run RF2O
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+ros2 run rf2o_laser_odometry rf2o_laser_odometry_node \
+  --ros-args --params-file ~/rf2o.yaml
+```
+
+### 4.3 SLAM Toolbox
+Run SLAM for mapping, move the robot slowly around the room.
+
+```bash
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+
+#Install SLAM
+sudo apt-get install ros-humble-slam-toolbox
+
+#Set Slam Parameters
+cat > ~/slam_params.yaml <<'EOF'
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: false
+
+    # TF frames
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+
+    # LiDAR
+    scan_topic: /scan_stamped
+
+    # Mapping
+    mode: mapping
+
+    # Prevent old scans from accumulating
+    scan_queue_size: 1
+    throttle_scans: 1
+
+    # TF
+    restamp_tf: false
+    transform_timeout: 0.5
+    tf_buffer_duration: 30.0
+    transform_publish_period: 0.05
+
+    # Scan processing
+    minimum_travel_distance: 0.05
+    minimum_travel_heading: 0.05
+
+    # Map
+    resolution: 0.05
+    map_update_interval: 2.0
+
+    # Memory
+    enable_interactive_mode: false
+    debug_logging: false
+
+    # Solver
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_loss_function: HuberLoss
+EOF
+
+#Launch Slam
+ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=$HOME/slam_params.yaml
+```
+
+### 4.4 Save Maps
+Save maps for Navigation
+```bash
+#Install Nav2 Map Server
+Sudo apt install ros-humble-nav2-map-server
+
+#Make Directory
+mkdir -p ~/maps
+
+export ROS_DOMAIN_ID=0
+source /opt/tros/humble/setup.bash
+source ~/uros_ws/install/local_setup.bash
+source ~/ros2_ws/install/setup.bash
+
+#Save the map as png + yaml
+ros2 run nav2_map_server map_saver_cli \
+    -t /map \
+    -f ~/maps/rdk_x5 \
+    --fmt png \
+    --mode raw \
+    --ros-args -p save_map_timeout:=10000.0
+```
+
+## 4. Navigation
 
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
