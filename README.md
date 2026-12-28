@@ -478,7 +478,7 @@ ros2 run nav2_map_server map_saver_cli \
 ```
 
 **You should get something like this:**
-[map](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/evidence/rdk_x5.png)
+[map](evidence/rdk_x5.png)
 
 ## 5. Navigation
 ### 5.1 Clone Package Repository
