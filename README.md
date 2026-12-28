@@ -134,6 +134,10 @@ See the Stage1_setup guide here:
 
 This is my first ROS2 + AI integration project. Therefore, I chose to make a quadruped spider robot. However, I soon notice that I don't have time and resource enough to design everything myself, unlike university undergraduates that have all the things required. That's why, after some research, I've found a [3D robot model](https://www.thingiverse.com/thing:2204279) for my project. There were many people who also uses that model for their own projects, proving that the design actually works. 
 
+<img width="4080" height="2538" alt="image" src="https://github.com/user-attachments/assets/5bc61089-f664-4ff4-91f5-799c6823968f" />
+
+The design use only SG90 hobby servos that cost only about 0.5 USD. Therefor, its a right fit for my project. Printing the model takes about 8 hours.
+
 STOP:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
