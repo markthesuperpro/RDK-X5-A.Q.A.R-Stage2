@@ -290,10 +290,10 @@ To test that "your" script actually work you can run this in a second terminal:
 | SIT |
 
 Replace 'CMD' with the Available Commands above, don't forget the quotes. 
----
+_________________________________________________________________________________
 EX:
 ros2 topic pub --once /cmd_vel std_msgs/msg/String "{data: 'FORWARD'}"
----
+_________________________________________________________________________________
 ```bash
 export ROS_DOMAIN_ID=0
 source /opt/tros/humble/setup.bash
