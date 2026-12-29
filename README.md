@@ -50,8 +50,13 @@ For Perception, however, Raspberry Pi Zero 2W takes on the intensive task of rec
 A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md)
 
 ## Project Video Update!
+***************************************************************
+### **My latest walking robot video with single way point walking**
+https://www.youtube.com/watch?v=ByNSVmKMi0U
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ByNSVmKMi0U?si=CGjNNz6iIci86LoF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+***************************************************************
+### **Close up picture of my robot walking**
+https://youtu.be/kmccFm0IkKU
 
 This video marks the completion of [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/README.md#stage-3--launch)
 
