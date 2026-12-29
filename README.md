@@ -51,7 +51,7 @@ A.Q.A.R. is built for extended monitoring and assistance, combining efficient pa
 
 ## Project Video Update!
 
-[![Autonomous-Quadruped-Assisting-Robot-A.Q.A.R - Navigation & Localization](https://youtube.com)](https://www.youtube.com/watch?v=ByNSVmKMi0U)
+[![Autonomous-Quadruped-Assisting-Robot-A.Q.A.R - Navigation & Localization](evidence/tn.png)](https://youtube.com)
 
 This video marks the completion of [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/README.md#stage-3--launch)
 
