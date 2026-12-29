@@ -47,7 +47,7 @@ For Navigation and Mapping pipeline, RDK X5 performs most of the navigation plan
 
 For Perception, however, Raspberry Pi Zero 2W takes on the intensive task of receiving AI Camera streams and forwarding it via IP web stream to RDK. RDK X5 would then run custom python program fit with YOLOv8m Pose Detection pipeline.
 
-A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md)
+A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md)
 
 ## Project Video Update!
 ***************************************************************
@@ -64,7 +64,7 @@ https://www.youtube.com/watch?v=ByNSVmKMi0U
 [![Close up picture of my robot walking](src/tn2.png)](https://youtu.be/kmccFm0IkKU)
 https://youtu.be/kmccFm0IkKU
 
-This video marks the completion of [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/README.md#stage-3--launch)
+This video marks the completion of [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/README.md#stage-3--launch)
 
 ## Hardware
 
@@ -101,7 +101,7 @@ This video marks the completion of [Stage 3](https://github.com/markthesuperpro/
 # Stage 1 - Ignite - (Deprecated)
 
 > [!WARNING]
-> ### This setup is deprecated. Please follow the latest updates on [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main#stage-3--launch).
+> ### This setup is deprecated. Please follow the latest updates on [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#stage-3--launch).
 
 __________________________________________________________________________________________________
 
@@ -128,16 +128,16 @@ ________________________________________________________________________________
 ## Installation and Setup
 
 See the Stage1_setup guide here: 
-[Stage1_guide](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/STAGE1_SETUP.md)
+[Stage1_guide](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/STAGE1_SETUP.md)
 
 # Stage 2 — Build
 
 |Document|Description|
 |--------|-----------|
-| [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/PROPOSAL.md) | Concepts, Intended Use, Solutions, Progress Status, etc. |
-| [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) | System Flow, Components, Node_lists, Safety |
-| [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md) | Tasks milestones |
-| [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/docs/ENGINEERING_PLAN.md) | BOM, Five Risks, Repo structure |
+| [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/PROPOSAL.md) | Concepts, Intended Use, Solutions, Progress Status, etc. |
+| [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md) | System Flow, Components, Node_lists, Safety |
+| [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ROADMAP.md) | Tasks milestones |
+| [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/docs/ENGINEERING_PLAN.md) | BOM, Five Risks, Repo structure |
 
 # Stage 3 — Launch
 
@@ -237,7 +237,7 @@ For Battery and Power Regulation, I use LIPO 1500 mAh battery fitted with LM2596
 </p>
 <p align="center"><sub>Figure 8 — Custom 3D Parts.</sub></p>
 
-Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/Custom_3D_Parts) to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
+Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main/Custom_3D_Parts) to fit in the LiDAR and Camera's Pan/Tilt Servos (x2).
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/dcb174c5-605c-455d-a770-98eb691ccf55">
@@ -427,7 +427,7 @@ flowchart LR
 ### 2.1 Robot Motion Control Script
 As I said before, because many people use this 3D model for their project, there was many motion control script for vast amount of usage. After some research, I found a [project](https://github.com/reaneprojects-droid/Quadruped-Spider-Robot-ESP32/blob/main/control/spiderbot_main_control.ino) that use ESP32 for the exact same program. This program would later influence my script for the vast majority of the time. However, this project does not utilizes Micro-ROS-Arduino. Therefore, I summarise their script and integrate it into my Micro-ROS-Arduino wrapper and include some calibration for more stable movements. My scripts also have some extras, for example: it publishes availability everytime a new command was sent.
 
-Here's my code: [RDK-X5-A.Q.A.R-Stage2/src/spiderbot.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/spiderbot.ino)
+Here's my code: [RDK-X5-A.Q.A.R-Stage2/src/spiderbot.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/src/spiderbot.ino)
 
 **Don't** forget to:
  - set SSID & PASSWORD
@@ -482,7 +482,7 @@ ros2 topic pub --once /cmd_vel std_msgs/msg/String "{data: 'CMD'}"
 ### 2.3 LiDAR Topic Script
 Now that we have a working controller. We must obtain surrounding data. For this, I use MS200 Lidar. At first, I plan for using Arduino built-in serial for this. However, its too complicate and takes up a lot of time. That's why I decide to research for a more specific way: Specific Lidar C Library. Within a day, I've stumbled upon the greatest discovery ever made. Deep inside 1 person's [project](https://github.com/Paopao1A/MicroRobot), most noticebly a person called "Paopao1A", managed to use MS200 with his ESP32! With that motivation in mind, I'd borrowed one of his/her code and turn it into a library: [MS200](https://github.com/markthesuperpro/MS200). This library allows me to use pre-set communication via serial between LiDAR and ESP32/ESP32-C3.
 
-Here's my code utilizing that library, for this project: [RDK-X5-A.Q.A.R-Stage2/src/smol_lidar.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/src/smol_lidar.ino)
+Here's my code utilizing that library, for this project: [RDK-X5-A.Q.A.R-Stage2/src/smol_lidar.ino](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/src/smol_lidar.ino)
 
 **Don't** forget to:
  - set SSID (same as Robot Motion Control Script SSID) & PASSWORD
@@ -535,7 +535,7 @@ ros2 run topic_tools transform /scan /scan_stamped sensor_msgs/msg/LaserScan \
 -i sensor_msgs std_msgs rclpy --wait-for-start
 ```
 ## 4. Mapping — Challenge 1.3
-**Ensure you already have /scan_stamped in [Preparing Topics for Mapping and Navigation](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main#3-preparing-topics-for-mapping-and-navigation)**
+**Ensure you already have /scan_stamped in [Preparing Topics for Mapping and Navigation](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#3-preparing-topics-for-mapping-and-navigation)**
 
 ### 4.1 Connecting Base_Link to Laser_Frame
 This can make mapping easier as there will be less instability
@@ -797,14 +797,14 @@ How does Yolov8m pose detection works? Well, it's simply just a neutral-network 
 
 Here's the script:
 
-[Yolo_Pose_Estimate_Full](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/src)
+[Yolo_Pose_Estimate_Full](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main/src)
 
 **Don't** forget to:
  - set Fixed MJPEG Stream IP
  - Install all the requirements' libraries (including D-robotics [Ultralytics library](https://github.com/D-Robotics/rdk_model_zoo/blob/rdk_x5/samples/vision/ultralytics_yolo/runtime/python/ultralytics_yolo_pose.py))
  - Adjust Threshold
  - Source ROS2! and set 'export LINE_CHANNEL_ACCESS_TOKEN', replace the UID!
- - Download the model using [this bash file](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/evidence/model_download.bash) before hand.
+ - Download the model using [this bash file](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/evidence/model_download.bash) before hand.
 
 We had also benchmarked our models with OpenCV getTickCount():
 
@@ -813,7 +813,7 @@ We had also benchmarked our models with OpenCV getTickCount():
 
 This is how our script works:
  1. Recieve MJPEG Image Stream from Raspberry Pi
- 2. Import model from bash install .cache, bash file can be found [here](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/evidence/model_download.bash)
+ 2. Import model from bash install .cache, bash file can be found [here](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/evidence/model_download.bash)
  3. Enable BPU for AI Inference Accerelation
  4. Configure the Availability node so that robot can stop on detection of human who had fallen down.
  5. Set LINE (Messaging Platform) token for line bot. You can have a look at this [guide](http://developers.line.biz/en/docs/messaging-api/getting-started/).
