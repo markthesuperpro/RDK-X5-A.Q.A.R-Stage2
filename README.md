@@ -661,6 +661,7 @@ Follow that and you should encounter something like this:
  8. Send line bot message with LINE_CHANNEL_ACCESS_TOKEN for Alert.
 
 You should get something like this:
+---
 ![QuadBotMonitor](evidence/QuadBotMonitor.png)
 
  10. Safe Shutdown (F5)
