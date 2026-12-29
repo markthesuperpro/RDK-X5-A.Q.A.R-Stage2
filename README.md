@@ -52,6 +52,7 @@ A.Q.A.R. is built for extended monitoring and assistance, combining efficient pa
 ## Project Video Update!
 ***************************************************************
 ### **My latest walking robot video with single way point walking**
+[![Watch My latest walking robot video with single way point walking](src/tn.png)](https://youtu.be/ByNSVmKMi0U?si=MIVmINDAOnj_lfjH)
 https://www.youtube.com/watch?v=ByNSVmKMi0U
 
 ***************************************************************
