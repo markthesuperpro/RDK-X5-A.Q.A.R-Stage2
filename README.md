@@ -162,7 +162,7 @@ Even though the servos is very cheap. Different servos from different distribute
 
 ---
 
-## 1. Motion Control and Intended ROS2 Connection
+## 0. Motion Control and Intended ROS2 Connection
 
 For this project, the requirement that the motor/motion controller must fufils are:
 
@@ -247,6 +247,169 @@ Finally, I've made some [Custom 3D Parts](https://github.com/markthesuperpro/RDK
 <p align="center"><sub>Figure 9 — Final Robot Design.</sub></p>
 
 After assembling everything together, this is what it would looks like.
+
+## 1. Project Topic Link Layout Architecture
+
+```mermaid
+flowchart LR
+
+    %% =========================
+    %% BRANCH A: LIDAR
+    %% =========================
+    subgraph LIDAR["A. LiDAR INPUT BRANCH"]
+        direction TB
+
+        MS200["MS200 LiDAR"]
+        C3["ESP32-C3<br/>MS200 library<br/>Serial acquisition"]
+
+        AGENT_L["Micro-ROS Agent<br/>UDP LIDAR_PORT"]
+        SCAN["/scan<br/>sensor_msgs/msg/LaserScan"]
+
+        STAMP["Scan Timestamp Node<br/>topic_tools transform<br/>RDK X5 system clock"]
+
+        SCAN_STAMPED["/scan_stamped<br/>sensor_msgs/msg/LaserScan"]
+
+        MS200 -->|"UART data"| C3
+        C3 -->|"Micro-ROS UDP"| AGENT_L
+        AGENT_L --> SCAN
+        SCAN --> STAMP
+        STAMP --> SCAN_STAMPED
+    end
+
+    %% =========================
+    %% BRANCH B: MANUAL
+    %% =========================
+    subgraph MANUAL["B. MANUAL COMMAND BRANCH"]
+        direction TB
+
+        INPUT["Terminal / Joystick"]
+        MANUAL_PUB["ROS 2 String Publisher<br/>FORWARD / BACKWARD<br/>LEFT / RIGHT"]
+
+        INPUT --> MANUAL_PUB
+    end
+
+    %% =========================
+    %% ODOMETRY AND TF
+    %% =========================
+    subgraph ODOM["C. ODOMETRY AND TRANSFORM TREE"]
+        direction TB
+
+        RF2O["RF2O Laser Odometry<br/>Scan matching"]
+        ODOM_TOPIC["/odom<br/>nav_msgs/msg/Odometry"]
+
+        TF_ODOM["/tf<br/>odom → base_footprint"]
+
+        URDF["robot_state_publisher<br/>URDF"]
+        TF_BASE["/tf<br/>base_footprint → base_link"]
+
+        STATIC_TF["static_transform_publisher"]
+        TF_LASER["/tf_static<br/>base_link → laser_frame"]
+
+        SCAN_STAMPED -->|"LaserScan"| RF2O
+        RF2O --> ODOM_TOPIC
+        RF2O -.-> TF_ODOM
+
+        URDF -.-> TF_BASE
+        STATIC_TF -.-> TF_LASER
+    end
+
+    %% =========================
+    %% AUTONOMOUS NAVIGATION
+    %% =========================
+    subgraph NAV["D. EASYNAV AUTONOMOUS NAVIGATION"]
+        direction TB
+
+        MAP["Saved Map<br/>YAML + PNG"]
+        MAP_MANAGER["EasyNav Maps Manager"]
+
+        SENSORS["EasyNav SensorsNode<br/>Configured LaserScan input"]
+
+        EASY["EasyNav System<br/>Localizer<br/>Planner<br/>Controller<br/>Recovery"]
+
+        GOAL_RVIZ["RViz2<br/>2D Goal Pose"]
+        GOAL_TOPIC["/goal_pose<br/>geometry_msgs/msg/PoseStamped"]
+
+        PATROL["patrolling_node.py<br/>Nav2 BasicNavigator"]
+
+        ACTION["/navigate_to_pose<br/>NavigateToPose action"]
+
+        BRIDGE["easynav_nav2_bridge<br/>Nav2Bridge"]
+
+        CMD_VEL["/cmd_vel<br/>geometry_msgs/msg/Twist"]
+
+        SCAN_STAMPED --> SENSORS
+        MAP --> MAP_MANAGER
+        MAP_MANAGER --> EASY
+        SENSORS --> EASY
+        ODOM_TOPIC --> EASY
+
+        TF_ODOM -.-> EASY
+        TF_BASE -.-> EASY
+        TF_LASER -.-> SENSORS
+
+        GOAL_RVIZ --> GOAL_TOPIC
+        GOAL_TOPIC --> EASY
+
+        PATROL -->|"NavigateToPose goal"| BRIDGE
+        BRIDGE -->|"GoalManagerClient<br/>native EasyNav interface"| EASY
+
+        EASY -->|"Velocity output"| CMD_VEL
+    end
+
+    %% =========================
+    %% VELOCITY TO STRING
+    %% =========================
+    subgraph CONVERTER["E. VELOCITY CONVERSION"]
+        direction TB
+
+        VEL2TXT["vel2txt.py<br/>Twist → direction String<br/>raw=True / NumPy decoding"]
+
+        CMD_AUTO["/cmd_str<br/>std_msgs/msg/String"]
+
+        CMD_VEL --> VEL2TXT
+    end
+
+    %% =========================
+    %% MOTOR CONTROLLER
+    %% =========================
+    subgraph MOTOR["F. ESP32 MOTOR CONTROL"]
+        direction TB
+
+        AGENT_M["Micro-ROS Agent<br/>UDP MOTION_PORT"]
+
+        ESP32["ESP32 DEVKIT<br/>Micro-ROS Client"]
+
+        SERVOS["12 Servo Motors<br/>Quadruped Gait Control"]
+
+        AVAIL["/esp32/availability<br/>std_msgs/msg/Bool"]
+
+        CMD_AUTO --> AGENT_M
+        MANUAL_PUB -->|"Manual String commands"| AGENT_M
+
+        AGENT_M --> ESP32
+        ESP32 --> SERVOS
+
+        ESP32 -->|"Availability feedback"| AGENT_M
+        AGENT_M --> AVAIL
+    end
+
+    AVAIL -->|"Command availability gate"| VEL2TXT
+
+    %% =========================
+    %% STYLING
+    %% =========================
+    classDef sensor fill:#dceeff,stroke:#3278b8,color:#142d45
+    classDef navigation fill:#e5f4e8,stroke:#36844a,color:#183b21
+    classDef control fill:#fff0d9,stroke:#bd8124,color:#53370b
+    classDef topic fill:#f0e8ff,stroke:#8153b5,color:#332047
+    classDef hardware fill:#eeeeee,stroke:#666666,color:#222222
+
+    class MS200,C3,AGENT_L sensor
+    class RF2O,ODOM_TOPIC,TF_ODOM,URDF,TF_BASE,STATIC_TF,TF_LASER navigation
+    class MAP,MAP_MANAGER,SENSORS,EASY,GOAL_RVIZ,GOAL_TOPIC,PATROL,ACTION,BRIDGE navigation
+    class VEL2TXT,CMD_VEL,CMD_AUTO,INPUT,MANUAL_PUB,AVAIL control
+    class SCAN,SCAN_STAMPED,AGENT_M,ESP32,SERVOS hardware
+```
 
 ## 2. Motion Control & Laser_Scan Software — Challenge 1.1
 
