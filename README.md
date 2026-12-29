@@ -618,7 +618,45 @@ source install/setup.bash
 python3 /quadbot/launch/patrolling_node.py
 ```
 
-## SHUTDOWN, RECOVERY, and SAFETY LIMITS — Challenge 1.5:
+## 5. Yolov8m Pose Fall-down detection — Challenge 1.5
+How does Yolov8m pose detection works? Well, it's simply just a neutral-network model that takes in images and predict human poses as keypoints. In this project we will use specially-trained RDK X5 compatible model (Yolov8m) with D-robotics own [Ultralytics library](https://github.com/D-Robotics/rdk_model_zoo/blob/rdk_x5/samples/vision/ultralytics_yolo/runtime/python/ultralytics_yolo_pose.py). How does the predicted Datas work? Well, it's an 2d array of 3 indices: People, X/Y, and Confidences. For this project, we will use for all people, so that its not too specific. For X,Y image coordinates and Confidences, its comes with its own arrays of indices, you can look at the Visual Chart [here](https://datatorch.io/resources/coco-keypoints). In python, the array poses would look like this: person[:,:2] (for person in keypoints). As interesting that is, fall-down detection is interesting in a special way. For this project, we'll use waist and shoulder's X and Y difference. 
+
+Here's the script:
+
+[Yolo_Pose_Estimate_Full](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/src)
+
+**Don't** forget to:
+ - set Fixed MJPEG Stream IP
+ - Install all the requirements' libraries (including D-robotics [Ultralytics library](https://github.com/D-Robotics/rdk_model_zoo/blob/rdk_x5/samples/vision/ultralytics_yolo/runtime/python/ultralytics_yolo_pose.py))
+ - Adjust Threshold
+ - Source ROS2! and set 'export LINE_CHANNEL_ACCESS_TOKEN', replace the UID!
+ - Download the model using [this bash file](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/evidence/model_download.bash) before hand.
+
+We had also benchmarked our models with OpenCV getTickCount():
+![Benchmark](Python_Yolov8m_Pose_Detection.png)
+**As you can see, we are able to achieve 15-20 FPS utilizing the BPU**
+
+This is how our script works:
+ 1. Recieve MJPEG Image Stream from Raspberry Pi
+ 2. Import model from bash install .cache, bash file can be found [here](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/evidence/model_download.bash)
+ 3. Enable BPU for AI Inference Accerelation
+ 4. Configure the Availability node so that robot can stop on detection of human who had fallen down.
+ 5. Set LINE (Messaging Platform) token for line bot. You can have a look at this [guide](http://developers.line.biz/en/docs/messaging-api/getting-started/).
+
+Follow that and you should encounter something like this:
+![Line Bot Setup](evidence/Line_Bot_Setup.png)
+
+
+ 6. Fall down detection by setting threshold for comparing X,Y differences of Pose.
+ 7. Publish Availability as False so the robot stop on human detection
+ 8. Send line bot message with LINE_CHANNEL_ACCESS_TOKEN for Alert.
+
+You should get something like this:
+![QuadBotMonitor](evidence/QuadBotMonitor.png)
+
+ 10. Safe Shutdown (F5)
+
+## SHUTDOWN, RECOVERY, and SAFETY LIMITS — Challenge 1.6:
 Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
 
 # Others
