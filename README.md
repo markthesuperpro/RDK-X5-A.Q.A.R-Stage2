@@ -633,7 +633,8 @@ Here's the script:
  - Download the model using [this bash file](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/evidence/model_download.bash) before hand.
 
 We had also benchmarked our models with OpenCV getTickCount():
-![Benchmark](Python_Yolov8m_Pose_Detection.png)
+
+![Benchmark](evidence/Python_Yolov8m_Pose_Detection.png)
 **As you can see, we are able to achieve 15-20 FPS utilizing the BPU**
 
 This is how our script works:
