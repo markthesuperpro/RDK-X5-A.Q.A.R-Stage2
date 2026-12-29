@@ -652,6 +652,7 @@ This is how our script works:
  5. Set LINE (Messaging Platform) token for line bot. You can have a look at this [guide](http://developers.line.biz/en/docs/messaging-api/getting-started/).
 
 Follow that and you should encounter something like this:
+
 ![Line Bot Setup](evidence/Line_Bot_Setup.png)
 
 
