@@ -664,11 +664,6 @@ You should get something like this:
 ---
 ![QuadBotMonitor](evidence/QuadBotMonitor.png)
 
- 10. Safe Shutdown (F5)
-
-## SHUTDOWN, RECOVERY, and SAFETY LIMITS — Challenge 1.6:
-Ctrl-C. Programs can automatically adjust again on startup. There is no safety impact.
-
 # Others
 
 ## Results and Verification
@@ -676,23 +671,21 @@ Ctrl-C. Programs can automatically adjust again on startup. There is no safety i
 | Test | Configuration | Actual Result | Status |
 |---|---|---|---|
 | Camera Stream Connection | Camera Latency Test - ok. | 10-30 FPS | COMPLETE |
-| AI inference | YOLOv8m + BPU | 10-15 FPS when detected, 30 FPS when Idle | COMPLETE |
+| AI inference | YOLOv8m Pose + BPU | 10-15 FPS | COMPLETE |
 | Actuator | - | 90 degree calibration. | COMPLETE |
 
 ### Performance Measurements
 
 | Metric | Measurement | Test Conditions |
 |---|---|---|
-| CPU utilization | 30% | System Idle |
-| BPU utilization | 30% | YOLOv8m Pose Detection |
+| BPU utilization | 20-30% | YOLOv8m Pose Detection |
 | Memory usage | Memory Usage 60%, 3.09GiB/6GiB  | Navigation Idle |
 | Temperature | 20°C | System Idle |
 | Power consumption | 5 Volts 5 Amps | System Idle |
 
 ### Additional Evidence
 
-- [Demonstration video](YOUR_VIDEO_LINK) - (#TODO)
-- [Detailed experiment report](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/docs)
+- [Demonstration video](https://youtu.be/ByNSVmKMi0U?si=MIVmINDAOnj_lfjH)
 
 ## Next Challenge Stages
 
@@ -716,7 +709,7 @@ Third-party components remain subject to their respective licenses.
 
 **Organizer:** D-Robotics
 
-**Current stage:** Stage 2
+**Current stage:** Stage 3
 
 - [Official Challenge Repository](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter)
 - [Project Showcase](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md)
