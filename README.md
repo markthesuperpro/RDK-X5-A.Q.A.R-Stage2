@@ -57,6 +57,7 @@ https://www.youtube.com/watch?v=ByNSVmKMi0U
 
 ***************************************************************
 ### **Close up picture of my robot walking**
+[![Close up picture of my robot walking](src/tn2.png)](https://youtu.be/kmccFm0IkKU)
 https://youtu.be/kmccFm0IkKU
 
 This video marks the completion of [Stage 3](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/README.md#stage-3--launch)
