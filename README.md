@@ -803,21 +803,27 @@ That's why in this implementation, we're using this package that utilise rpicam 
 
 We can also register a startup systemd script for automatic connection. Using this steps:
 
+______________________________________________________________________________________________
 #Create Startup Script
 ```bash
 sudo nano /etc/systemd/system/startup-command.service
 ```
 
+______________________________________________________________________________________________
 #After Editing
 Ctrl-O  Save,  Ctrl-X  Close
 
+______________________________________________________________________________________________
 #register the script
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now startup-command.service
 ```
-
+______________________________________________________________________________________________
+______________________________________________________________________________________________
 **Now everytime you restart your raspberrypi it open the streams for you automatically!**
+______________________________________________________________________________________________
+______________________________________________________________________________________________
 
 Now here's the AI script for RDK:
 
