@@ -795,7 +795,31 @@ python3 /quadbot/launch/patrolling_node.py
 ## 5. Yolov8m Pose Fall-down detection — Challenge 1.5
 How does Yolov8m pose detection works? Well, it's simply just a neutral-network model that takes in images and predict human poses as keypoints. In this project we will use specially-trained RDK X5 compatible model (Yolov8m) with D-robotics own [Ultralytics library](https://github.com/D-Robotics/rdk_model_zoo/blob/rdk_x5/samples/vision/ultralytics_yolo/runtime/python/ultralytics_yolo_pose.py). How does the predicted Datas work? Well, it's an 2d array of 3 indices: People, X/Y, and Confidences. For this project, we will use for all people, so that its not too specific. For X,Y image coordinates and Confidences, its comes with its own arrays of indices, you can look at the Visual Chart [here](https://datatorch.io/resources/coco-keypoints). In python, the array poses would look like this: person[:,:2] (for person in keypoints). As interesting that is, fall-down detection is interesting in a special way. For this project, we'll use waist and shoulder's X and Y difference. 
 
-Here's the script:
+In this implementation, we require MJPEG stream in which most of the boards and OSes already had package for that. For this project, We will be using raspberrypi AI camera as our sensory reciever and stream it to our RDK X5. There are 2 ways to do this: 
+ - Write our own code from scratch in python (Hardness - Medium, Time_Taken - Long, Code_Confidence - 0%)
+ - Use premade packages (Hardness - Easy, Time_Taken - Microseconds, Code_Confidence - 50%)
+
+That's why in this implementation, we're using this package that utilise rpicam [rpicam-stream](https://github.com/lpla/rpicam-mjpeg-http). After installation, you can just run its streaming function and connect to its IP in the script below: e.g. /usr/local/bin/rpicam-mjpeg-http.py --host 0.0.0.0 --port 8080 --width 480 --height 320 --framerate 25 --quality 89. 
+
+We can also register a startup systemd script for automatic connection. Using this steps:
+
+#Create Startup Script
+```bash
+sudo nano /etc/systemd/system/startup-command.service
+```
+
+#After Editing
+Ctrl-O  Save,  Ctrl-X  Close
+
+#register the script
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now startup-command.service
+```
+
+**Now everytime you restart your raspberrypi it open the streams for you automatically!**
+
+Now here's the AI script for RDK:
 
 [Yolo_Pose_Estimate_Full](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main/src)
 
