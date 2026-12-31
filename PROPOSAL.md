@@ -7,7 +7,7 @@ A quadruped assiting robot, made for monitoring elders, powered mainly by RDK X5
 |---|---|
 | **Participant** | Mark |
 | **Hardware** | D-Robotics RDK X5 |
-| **Controller** | ESP32 |
+| **Controller** | ESP32, ESP32-C3 |
 | **Software** | ROS 2 / TROS / ESP32 Firmware |
 | **Status** | Stage 3 |
 | **Repository** | https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3 |
@@ -17,7 +17,7 @@ A quadruped assiting robot, made for monitoring elders, powered mainly by RDK X5
 
 ## 1. Summary
 
-In many households, eldery require consistent care and monitoring for their safety. However, not everyone have all the time to care for their eldery. That is why we created a quadruped walking robot that can monitors your elders for you in real-time. The robot is powered by RDKx5 and ESP32 as the motor driver. In current status, it is able to recieve and register commands from ros2 to its motor. This allows it to navigate to any area and monitor eldery with great effectiveness.
+In many households, eldery require consistent care and monitoring for their safety. However, not everyone have all the time to care for their eldery. That is why we created a quadruped walking robot that can monitors your elders for you in real-time. The robot is powered by RDKx5 and ESP32 as the motor driver. In current status, it is fully able to navigates to mult-waypoints and has built-in, multi-person falldown detection for eldery with LINE Message API (Image include).
 
 ## 2. Problem & Intended Use
 
