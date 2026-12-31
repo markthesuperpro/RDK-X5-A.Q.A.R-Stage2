@@ -1,6 +1,6 @@
-# RDKx5-Autonomous-Quadruped-Monitoring-Robot — Stage 3 Project Proposal
+# A.Q.A.R-Autonomous-Quadruped-Monitoring-Robot — Stage 3 Project Proposal
 
-A quadruped walking robot, made for monitoring elders, powered by esp32 and RDKx5 and compacted with IMU, lidar and camera.
+A quadruped assiting robot, made for monitoring elders, powered mainly by RDK X5, RaspberryPi Zero 2W and ESP32. Compactly fitted with LiDAR for Navigation, RaspberryCam for Fall-down Detection.
 
 
 | Field | Details |
