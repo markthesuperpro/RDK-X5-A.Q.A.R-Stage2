@@ -1,4 +1,4 @@
-# RDKx5-Autonomous-Quadruped-Monitoring-Robot — Stage 2 Project Proposal
+# RDKx5-Autonomous-Quadruped-Monitoring-Robot — Stage 3 Project Proposal
 
 A quadruped walking robot, made for monitoring elders, powered by esp32 and RDKx5 and compacted with IMU, lidar and camera.
 
@@ -9,11 +9,11 @@ A quadruped walking robot, made for monitoring elders, powered by esp32 and RDKx
 | **Hardware** | D-Robotics RDK X5 |
 | **Controller** | ESP32 |
 | **Software** | ROS 2 / TROS / ESP32 Firmware |
-| **Status** | Stage 2 - In Development |
-| **Repository** | https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2 |
-| **Roadmap** | [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md) |
-| **Proposal Version:** | 1.0 |
-| **Last Updated** | 26-11-2026 |
+| **Status** | Stage 3 |
+| **Repository** | https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3 |
+| **Roadmap** | [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ROADMAP.md) |
+| **Proposal Version:** | 2.0 |
+| **Last Updated** | 29-11-2026 |
 
 ## 1. Summary
 
