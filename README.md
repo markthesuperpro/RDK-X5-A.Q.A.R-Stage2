@@ -10,7 +10,7 @@
 - **Project:** RDK X5-Autonomous-Quadruped-Monitoring-Robot
 - **Current stage:** Stage 3 — Launch
 - **Hardware:** D-Robotics RDK X5 + ESP32 + ESP32-C3 + RaspberryPi-Zero-2W
-- **Repository status:** Finalizing
+- **Repository status:** Finished / Small Finalizing Changes
 
 ## Project Overview
 **Target data flow:**
@@ -49,7 +49,16 @@ For Perception, however, Raspberry Pi Zero 2W takes on the intensive task of rec
 
 A.Q.A.R. is built for extended monitoring and assistance, combining efficient path-following with advanced pose detection across the pipelines above. For more informations on system design, ROS 2 interfaces, compute allocation and failure handling refer to: [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md)
 
-## Project Video Update!
+## Full Video Update!
+***************************************************************
+### **My latest A.Q.A.R video on Multi-Waypoints Navigation and Yolov8m Fall-down Detection Stack!**
+[![Watch My latest A.Q.A.R video on Multi-Waypoints Navigation and Yolov8m Fall-down Detection Stack!](src/tn4.png)](https://youtu.be/aV60QgwEVpk)
+https://youtu.be/aV60QgwEVpk
+
+**Video Description**: 
+This video demonstrate my A.Q.A.R navigation and AI detection stack. It includes Multi-waypoints navigation, Person Fall-down Detection and LINE Message API Notification. On person fall-down detection, robot will pause navigation and send Images and Texts via LINE Messaging API every minute if fall-down detection still detected a person on the ground. If the person that had fallen down got up to his feet, the robot will resume navigation to the next waypoint until another person was detected.
+
+## Other Video Updates!
 ***************************************************************
 ### **My latest walking robot video with Multi-Waypoints**
 [![Watch My latest walking robot video with Multi-Waypoints](src/tn3.png)](https://youtu.be/HZZOqJVW12U)
