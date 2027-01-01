@@ -59,7 +59,8 @@ https://youtu.be/aV60QgwEVpk
 This video demonstrate my A.Q.A.R navigation and AI detection stack. It includes Multi-waypoints navigation, Person Fall-down Detection and LINE Message API Notification. On person fall-down detection, robot will pause navigation and send Images and Texts via LINE Messaging API every minute if fall-down detection still detected a person on the ground. If the person that had fallen down got up to his feet, the robot will resume navigation to the next waypoint until another person was detected.
 
 ## **Latest Detailed Description on A.Q.A.R Hardware Components!**
-[![Watch A.Q.A.R Hardware Components Demonstration and Integration on the Robot](src/tn5.png)](https://youtu.be/3nUdkZkm-bU?si=NNn3UIYPnBnvK38U)
+[![Watch A.Q.A.R Hardware Components Demonstration and Integration on the Robot](src/tn5.jpg)](https://youtu.be/3nUdkZkm-bU?si=NNn3UIYPnBnvK38U)
+https://youtu.be/3nUdkZkm-bU?si=NNn3UIYPnBnvK38U
 
 **Video Description**: 
 Explanation of My Quadruped Assisting Robot Components and How it Works and Integrates Together. 
