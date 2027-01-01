@@ -60,6 +60,7 @@ This video demonstrate my A.Q.A.R navigation and AI detection stack. It includes
 
 ## **Latest Detailed Description on A.Q.A.R Hardware Components!**
 [![Watch A.Q.A.R Hardware Components Demonstration and Integration on the Robot](src/tn5.jpg)](https://youtu.be/3nUdkZkm-bU?si=NNn3UIYPnBnvK38U)
+
 https://youtu.be/3nUdkZkm-bU?si=NNn3UIYPnBnvK38U
 
 **Video Description**: 
