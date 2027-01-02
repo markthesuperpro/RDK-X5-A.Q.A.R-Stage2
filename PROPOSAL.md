@@ -28,16 +28,16 @@ In many households, eldery require consistent care and monitoring for their safe
 
 ## 3. Proposed Solution
 
-The quadruped robot is fitted with IMU and Lidar, in which allows it to sense its environment. A camera is also attached to the robot to be able to monitor the eldery current status. Next, the RDK X5 will run a custom program using each of the nodes data (Eg. /imu, /camera/raw -> Model -> AI node, etc) and calculate its decision logically. For example, if the robot camera detects an eldery on the floor, it could signal for the eldery in question if they have fallen or not. Finally, the robot will publish data to the ESP32 node as movement commands. 
+The quadruped robot is fitted with MS200 Lidar, in which its data is used for navigation and localization. A camera is also attached to the robot to be able to monitor the eldery current status. Next, the RDK X5 will run a custom program using each of the nodes data (Eg. /scan, MJPEG streams -> Model -> AI node, etc) and calculate its decision logically. For example, if the robot camera detects an eldery on the floor, it would stop its navigation and send LINE noticiations to all known users. Finally, the robot will publish data to the ESP32 node as movement commands. 
 
 ## 4. Human-Robot Interaction
 
-1. User initializes the robot
-2. robot initialized its programmed scripts
+1. User starts the robot
+2. robot initializes it Micro ROS Agent connection
 3. robot established connections with RDK X5 via publisher and subscriber nodes
-4. RDK X5 recieves and computes the data
-5. RDK X5 sent movement commands
-6. Robot recieves commands and executes tasks
+5. RDK X5 recieves and starts its navigation computation and fall-down detection
+6. RDK X5 sent movement commands
+7. Robot recieves commands and executes tasks
 
 ## 5. Implementation Status
 
@@ -45,10 +45,8 @@ The quadruped robot is fitted with IMU and Lidar, in which allows it to sense it
 |---|---|---|
 | Done | ESP32 & Servo motors | ESP32 is able to recieve ROS2 commands and send servo motors signals for movements. |
 | Done | RDK X5 | Able to communicate directly with components |
-| In Progress | Camera | Able to publish data, however can't be directly connect to other nodes yet |
-| Planned | Lidar | publish /Laser_scan data to RDK X5 for mapping environment |
-| Planned | IMU board | publish /imu data to RDK X5 for mapping environment |
-| Planned | Joy stick | publish /joystick data to RDK X5 for manual control |
+| Done | Raspberry Pi Camera | Publish Camera Data as stream |
+| Done | Lidar | publish /Laser_scan data to RDK X5 for mapping environment |
 
 ## 6. System Overview
 
@@ -136,12 +134,14 @@ flowchart LR
 | RDK X5 CPU | ROS 2 integration, navigation |
 | RDK X5 BPU | AI inference |
 | ESP32 | Motor Control |
+| ESP32-C3 | Lidar Data Relay |
+| RapberryPi Camera | Publish Real-time Camera Stream for RDK X5 |
 
 ## 7. Objectives & Success Criteria
 
 | Objective | Success Criteria | Verification |
 |---|---|---|
-| Sensor integration | 25-50 FPS | Logs / Visualization |
+| Sensor integration | 40-50 FPS | Logs / Visualization |
 | Mapping | 40-60% accurancy | Map / Recorded runs |
 | Navigation | Able to navigate accross different room enviroments | Repeated navigation tests |
 | AI inference | 10-20 FPS (in success in spotting human) | BPU benchmarks |
@@ -153,7 +153,6 @@ flowchart LR
 | Must | Motor Control | FORWARD,BACKWARD,LEFT,RIGHT |
 | Must | Map Navigation | Create map, follow map |
 | Should | Detect human via camera | Use AI interface and detect human |
-| Should | Detect objects via Lidar | Get lidar as /Laser_scan node |
 
 ## 9. Hardware & Software Requirements
 
@@ -162,17 +161,17 @@ flowchart LR
 |---|---:|---|---|
 | RDK X5 | 1 | RDK OS, TROS | Main computing platform |
 | ESP32 | 1 | ESP 32 DEV | Low-level motor controller |
-| Camera | 1 | ESP32 connected Camera | Visual perception |
-| IMU | 1 | - | Orientation |
-| Lidar | 1 | - | Environmental sensing |
-| Servo Motors | 4 legs x 3 motors | Mini-servo | Locomotion |
+| ESP32-C3 | 1 | ESP 32-C3 Super mini | Low-level LiDAR Data Relay |
+| RaspberryPi Camera | 1 | - | Visual perception for Fall-down Detection |
+| Lidar | 1 | MS200 LiDAR | LiDAR for navigation and localization |
+| Servo Motors | 4 legs x 3 motors + x2 Yaw/Tilt Camera Servos | Mini-servo | Locomotion |
 
 **Software Stack:** <ROS 2 distribution, TROS version, SLAM framework, Nav2, AI runtime, firmware and other important dependencies.>
 | Component | Version | Purpose |
 |---|---|---|
-| TROS / ROS 2 | Humble | Main ROS |
-| SLAM | LATEST | Mapping |
-| Nav Firmware | Humble | Navigation |
+| TROS / ROS 2 | Humble | ROS system |
+| SLAM | LATEST-Humble | Mapping |
+| EasyNav | Humble | Navigation, Localization, Path Planning, etc |
 
 ## 10. Development Roadmap
 
@@ -180,9 +179,9 @@ flowchart LR
 |---|---|---|
 | 1. Integration | Robot Hardware (e.g. Servos) | Visual Movements |
 | 2. Perception | Sensor and Camera processing | sensor outputs logs |
-| 3. Autonomous Navigation | SLAM and Nav Firmware | Successful navigation tests |
+| 3. Autonomous Navigation | SLAM and EasyNav Firmware | Successful navigation tests |
 | 4. Optimization | BPU inference and performance | Benchmarks Screenshots |
-| 5. Final Demonstration | Checking and Integration> | Public demonstration - E.g. Video, Docs, etc. |
+| 5. Final Demonstration | Checking and Integration | Public demonstration - E.g. Video, Docs, etc. |
 
 
 ## 11. Definition of Done
