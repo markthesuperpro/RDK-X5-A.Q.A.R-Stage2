@@ -10,7 +10,7 @@ Last updated: 2026-11-26.
 - [x] Run demo AI tasks
 - [x] Update repo and pull request
 
-### Stage 2 (11–26 Nov) — status: IN PROGRESS.
+### Stage 2 (11–26 Nov) — status: DONE.
 
 - [x] Install TROS in RDK X5
 - [x] 3D print Robot model
@@ -28,10 +28,8 @@ Last updated: 2026-11-26.
 - [x] Showcase.md & Pull request
 - [x] Discord Thread
 
-### Stage 3 (27 Nov–15 Dec) — status: PLANNED.
+### Stage 3 (27 Nov–15 Dec) — status: DONE.
 
-- [ ] Lidar Initialization
-- [ ] SLAM, Nav Firmware
-- [ ] IMU as a node
-- [ ] Joystick integration
-- [ ] Wrapping up
+- [x] Lidar Initialization
+- [x] SLAM, Nav Firmware
+- [x] Wrapping up
