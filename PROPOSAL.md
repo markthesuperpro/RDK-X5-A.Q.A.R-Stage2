@@ -54,77 +54,259 @@ The quadruped robot is fitted with MS200 Lidar, in which its data is used for na
 
 ```mermaid
 flowchart LR
-    %% INPUTS
-    subgraph INPUTS["Inputs"]
-        direction TB
-        LIDAR["LiDAR"]
-        IMU["IMU"]
-        CAMERA["Camera"]
-        JOYSTICK["Joystick"]
-    end
 
-    %% RDK X5
-    subgraph RDK["RDK X5 — High-Level Processing"]
+    %% =========================================================
+    %% A. ROBOT-SIDE HARDWARE
+    %% =========================================================
+    subgraph ROBOT["A.Q.A.R — Robot-Side Hardware"]
         direction TB
 
-        subgraph NAV["Autonomous Navigation"]
+        subgraph LIDAR_HW["LiDAR Input"]
             direction TB
-            SLAM["SLAM<br/>Mapping & Localization"]
-            NAV2["Nav2<br/>Path Planning & Navigation"]
-            SLAM -->|"Map / Localization / TF"| NAV2
+            MS200["MS200 LiDAR"]
+            ESP32C3["ESP32-C3<br/>MS200 Serial Acquisition<br/>micro-ROS Client"]
+
+            MS200 -->|"UART serial data"| ESP32C3
         end
 
-        subgraph AI["AI Perception"]
+        subgraph CAMERA_HW["Camera Input"]
             direction TB
-            MODEL["AI Model"]
-            OUTPUT["Output Node"]
-            MODEL --> OUTPUT
+            PI_CAM["Raspberry Pi AI Camera"]
+            PI_ZERO["Raspberry Pi Zero 2 W<br/>rpicam-mjpeg-http Server"]
+
+            PI_CAM -->|"Camera Interface"| PI_ZERO
+        end
+
+        MANUAL_INPUT["Manual Command Source<br/>Terminal / Optional Joystick"]
+    end
+
+    %% =========================================================
+    %% B. RDK X5 — HIGH-LEVEL COMPUTATION
+    %% =========================================================
+    subgraph RDK["D-Robotics RDK X5 — TROS Humble / ROS 2"]
+
+        %% -----------------------------------------------------
+        %% B1. CPU — ROS 2, NAVIGATION AND ORCHESTRATION
+        %% -----------------------------------------------------
+        subgraph CPU["RDK X5 CPU — ROS 2 Nodes & System Orchestration"]
+            direction TB
+
+            %% LiDAR ingestion and odometry
+            subgraph LIDAR_PIPE["1. LiDAR Ingestion & Motion Estimation"]
+                direction LR
+
+                AGENT_L["Micro-ROS Agent<br/>LiDAR UDP Port"]
+
+                SCAN["/scan<br/>sensor_msgs/msg/LaserScan"]
+
+                STAMP["topic_tools transform<br/>RDK X5 Timestamping"]
+
+                SCAN_STAMPED["/scan_stamped<br/>sensor_msgs/msg/LaserScan"]
+
+                RF2O["RF2O Laser Odometry<br/>Scan Matching"]
+
+                ODOM["/odom<br/>nav_msgs/msg/Odometry"]
+
+                TF_ODOM["/tf<br/>odom → base_footprint"]
+
+                URDF["quadbot/description/<br/>robot.urdf"]
+
+                RSP["robot_state_publisher"]
+
+                TF_ROBOT["/tf_static<br/>base_footprint → base_link<br/>base_link → laser_frame"]
+
+                AGENT_L --> SCAN
+                SCAN --> STAMP --> SCAN_STAMPED
+                SCAN_STAMPED --> RF2O
+                RF2O --> ODOM
+                RF2O -.->|"Dynamic transform"| TF_ODOM
+                URDF --> RSP
+                RSP -.->|"Fixed transforms"| TF_ROBOT
+            end
+
+            %% Map creation
+            subgraph MAPPING["2. Mapping — Map Creation"]
+                direction LR
+
+                SLAM["SLAM Toolbox<br/>Online Mapping"]
+
+                MAP["/map<br/>nav_msgs/msg/OccupancyGrid"]
+
+                MAP_SAVER["nav2_map_server<br/>map_saver_cli"]
+
+                MAP_FILE["Saved Map<br/>rdk_x5.yaml + rdk_x5.png"]
+
+                SLAM --> MAP --> MAP_SAVER --> MAP_FILE
+            end
+
+            %% Autonomous navigation
+            subgraph NAV["3. Autonomous Navigation — EasyNav"]
+                direction TB
+
+                MAP_MANAGER["EasyNav Maps Manager<br/>Loads Saved Costmap"]
+
+                SENSORS["EasyNav Sensors Node<br/>LaserScan: /scan_stamped"]
+
+                EASY["EasyNav System<br/>MHAMCL Localizer<br/>Costmap Planner<br/>RPP Controller<br/>Diagnostic Recovery"]
+
+                %% Interactive goal input
+                RVIZ["RViz2<br/>2D Goal Pose"]
+
+                GOAL_TOPIC["/goal_pose<br/>geometry_msgs/msg/PoseStamped"]
+
+                %% Multi-waypoint navigation
+                PATROL["patrolling_node.py<br/>Nav2 Simple Commander"]
+
+                ACTION["NavigateToPose<br/>Action"]
+
+                BRIDGE["easynav_nav2_bridge<br/>Nav2Bridge / GoalManagerClient"]
+
+                MAP_FILE --> MAP_MANAGER
+                MAP_MANAGER --> EASY
+                SENSORS --> EASY
+
+                RVIZ --> GOAL_TOPIC --> EASY
+
+                PATROL --> ACTION --> BRIDGE --> EASY
+            end
+
+            %% Motion command conversion
+            subgraph MOTION["4. Motion Command Conversion & Transport"]
+                direction LR
+
+                CMD_VEL["/cmd_vel<br/>geometry_msgs/msg/Twist"]
+
+                VEL2TXT["vel2txt.py<br/>Raw Twist → FORWARD / LEFT / RIGHT<br/>Availability-Gated Forwarding"]
+
+                AVAIL["/esp32/availability<br/>std_msgs/msg/Bool<br/>Shared AI + ESP32 Publishers"]
+
+                CMD_STR["/cmd_str<br/>std_msgs/msg/String"]
+
+                MANUAL_PUB["Manual ROS 2 String Publisher<br/>FORWARD / BACKWARD / LEFT / RIGHT"]
+
+                AGENT_M["Micro-ROS Agent<br/>Motion UDP Port"]
+
+                EASY --> CMD_VEL --> VEL2TXT
+                AVAIL -->|"Command availability gate"| VEL2TXT
+                VEL2TXT --> CMD_STR
+                MANUAL_PUB --> CMD_STR
+                CMD_STR --> AGENT_M
+            end
+
+            %% Human monitoring — CPU-side processing
+            subgraph PERCEPTION["5. Human Monitoring — CPU Processing"]
+                direction LR
+
+                MJPEG["HTTP MJPEG Stream<br/>Wi-Fi"]
+
+                CAPTURE["Python AI_Node<br/>ThreadedVideoCapture"]
+
+                FALL["Fall-State Detection<br/>Pose Keypoints & Threshold Logic"]
+
+                MJPEG --> CAPTURE
+                FALL --> AVAIL
+            end
+        end
+
+        %% -----------------------------------------------------
+        %% B2. BPU — HARDWARE-ACCELERATED AI INFERENCE
+        %% -----------------------------------------------------
+        subgraph BPU["RDK X5 BPU — AI Acceleration"]
+            direction TB
+
+            YOLO["YOLOv8m Pose<br/>BPU Inference — Core 0"]
         end
     end
 
-    %% ESP32
-    subgraph ESP["ESP32 — Low-Level Control"]
+    %% =========================================================
+    %% C. LOW-LEVEL MOTOR CONTROL
+    %% =========================================================
+    subgraph ACTUATION["ESP32 — Low-Level Motion Control"]
         direction TB
-        NAV_IN["Navigation Command Input"]
-        JOY_IN["Joystick Input"]
-        MUX["Command Arbitration<br/>Manual / Autonomous / Safety"]
-        GAIT["Gait & Servo Control Firmware"]
 
-        NAV_IN --> MUX
-        JOY_IN --> MUX
-        MUX --> GAIT
+        ESP32["ESP32 DEVKIT<br/>Micro-ROS Client<br/>Gait & Inverse-Kinematics Firmware"]
+
+        SERVOS["12 Servo Motors<br/>Quadruped Locomotion"]
+
+        ESP32 -->|"Servo signals"| SERVOS
     end
 
-    %% OUTPUTS
-    subgraph OUTPUTS["Physical Outputs"]
+    %% =========================================================
+    %% D. EXTERNAL NOTIFICATION
+    %% =========================================================
+    subgraph NOTIFICATION["External Notification Service"]
         direction TB
-        SERVOS["Servos"]
-        AUX["Other Event-Driven Outputs"]
+
+        LINE["LINE Messaging API<br/>Push Notifications"]
     end
 
-    %% NAVIGATION ROUTE
-    LIDAR -->|"Laser Scan"| SLAM
-    IMU -->|"Orientation / Angular Velocity"| SLAM
-    NAV2 -->|"/cmd_vel via communication bridge"| NAV_IN
-    GAIT --> SERVOS
+    %% =========================================================
+    %% E. INTER-SYSTEM CONNECTIONS
+    %% =========================================================
 
-    %% CAMERA / AI ROUTE
-    CAMERA -->|"Image Frames"| MODEL
-    OUTPUT --> AUX
+    %% LiDAR: ESP32-C3 → RDK X5
+    ESP32C3 -->|"Wi-Fi / micro-ROS UDP"| AGENT_L
 
-    %% MANUAL CONTROL ROUTE
-    JOYSTICK --> JOY_IN
+    %% TF and odometry consumed by mapping and navigation
+    TF_ODOM --> EASY
+    TF_ROBOT --> SENSORS
 
-    %% STYLING
-    classDef sensor fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef compute fill:#ede9fe,stroke:#7c3aed,color:#2e1065
-    classDef control fill:#ffedd5,stroke:#ea580c,color:#431407
-    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+    %% SLAM uses the estimated robot transform
+    TF_ODOM -.-> SLAM
+    TF_ROBOT -.-> SLAM
 
-    class LIDAR,IMU,CAMERA,JOYSTICK sensor
-    class SLAM,NAV2,MODEL,OUTPUT compute
-    class NAV_IN,JOY_IN,MUX,GAIT control
-    class SERVOS,AUX output
+    %% Laser scan is consumed by mapping and localization
+    SCAN_STAMPED --> SLAM
+    SCAN_STAMPED --> SENSORS
+
+    %% Camera: Raspberry Pi → RDK X5
+    PI_ZERO -->|"HTTP MJPEG over Wi-Fi"| MJPEG
+
+    %% CPU ↔ BPU inference
+    CAPTURE -->|"Image frames"| YOLO
+    YOLO -->|"Pose keypoints"| FALL
+
+    %% AI event notification
+    FALL -->|"Persistent fall alert / HTTPS"| LINE
+
+    %% Manual command input
+    MANUAL_INPUT --> MANUAL_PUB
+
+    %% ESP32 motion control communication
+    AGENT_M -->|"micro-ROS UDP commands"| ESP32
+
+    %% ESP32 availability feedback
+    ESP32 -->|"Availability Bool"| AGENT_M
+    AGENT_M -->|"ROS 2 availability topic"| AVAIL
+
+    %% =========================================================
+    %% F. VISUAL STYLING
+    %% =========================================================
+
+    classDef sensor fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef hardware fill:#f1f5f9,stroke:#64748b,color:#1e293b,stroke-width:1.5px
+    classDef compute fill:#ede9fe,stroke:#7c3aed,color:#2e1065,stroke-width:1.5px
+    classDef topic fill:#f3e8ff,stroke:#9333ea,color:#3b0764,stroke-width:1.5px
+    classDef control fill:#ffedd5,stroke:#ea580c,color:#431407,stroke-width:1.5px
+    classDef safety fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:1.5px
+    classDef artifact fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:1.5px
+
+    class MS200,PI_CAM,MANUAL_INPUT sensor
+    class ESP32C3,PI_ZERO,ESP32 hardware
+    class AGENT_L,STAMP,RF2O,URDF,RSP,SLAM,MAP_SAVER,MAP_MANAGER,SENSORS,EASY,RVIZ,PATROL,BRIDGE,VEL2TXT,MANUAL_PUB,AGENT_M,CAPTURE,FALL compute
+    class SCAN,SCAN_STAMPED,ODOM,TF_ODOM,TF_ROBOT,MAP,GOAL_TOPIC,CMD_VEL,CMD_STR topic
+    class AVAIL safety
+    class YOLO control
+    class MAP_FILE artifact
+    class SERVOS,LINE output
+
+    style ROBOT fill:#f8fafc,stroke:#94a3b8,stroke-width:2px
+    style RDK fill:#faf5ff,stroke:#7c3aed,stroke-width:2px
+    style CPU fill:#eff6ff,stroke:#60a5fa,stroke-width:1.5px
+    style BPU fill:#f5f0ff,stroke:#a78bfa,stroke-width:1.5px
+    style ACTUATION fill:#fff7ed,stroke:#ea580c,stroke-width:2px
+    style NOTIFICATION fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px
 ```
 
 **Compute Allocation**
@@ -196,22 +378,22 @@ Robot musts can:
 
 | Official Stage 2 requirement | Supporting deliverable |
 |---|---|
-| Operating scenario and constraints | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/PROPOSAL.md) |
-| Intended users and interaction | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/PROPOSAL.md) |
-| Core AI capabilities and innovation | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/PROPOSAL.md) |
-| Architecture and data flow | [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) |
-| Module responsibilities and failure modes | [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) |
-| BPU / CPU | [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) |
+| Operating scenario and constraints | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/PROPOSAL.md) |
+| Intended users and interaction | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/PROPOSAL.md) |
+| Core AI capabilities and innovation | [PROPOSAL.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/PROPOSAL.md) |
+| Architecture and data flow | [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md) |
+| Module responsibilities and failure modes | [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md) |
+| BPU / CPU | [ARCHITECTURE.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md) |
 | ROS 2 graph and interfaces | Architecture diagrams |
-| BOM and engineering timeline | [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/docs/ENGINEERING_PLAN.md) / [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md) |
-| risks and mitigation | [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/docs/ENGINEERING_PLAN.md) |
-| Repository structure | [GitHub](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2) |
+| BOM and engineering timeline | [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/docs/ENGINEERING_PLAN.md) / [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ROADMAP.md) |
+| risks and mitigation | [ENGINEERING_PLAN.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/docs/ENGINEERING_PLAN.md) |
+| Repository structure | [GitHub](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3) |
 | Community post | [Discord](https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1565947368782831757) |
 
 ## References & Evidence
 
-- **Development Roadmap:** [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md)
-- **Demonstration:** [VIDEO] #Todo
-- **Technical Evidence:** [Evidence](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/tree/main/evidence)
+- **Development Roadmap:** [ROADMAP.md](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ROADMAP.md)
+- **Demonstration:** [VIDEO](https://youtu.be/aV60QgwEVpk)
+- **Technical Evidence:** [Evidence](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main/evidence)
 - **RDK repo:** [Official Robotics Dream Keeper Challenge — Stage 2](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter)
 - **RDK Documention:** [RDK X5 documentation](https://developer.d-robotics.cc/)
