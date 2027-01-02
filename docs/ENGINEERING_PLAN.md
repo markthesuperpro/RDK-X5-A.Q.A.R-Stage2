@@ -1,8 +1,8 @@
 # Engineering Plan — Autonomous Quadruped Monitoring Robot
 
-> **Stage:** 2 — Build · **Platform:** D-Robotics RDK X5 + TROS  
-> **Related:** [Proposal](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/PROPOSAL.md) · [Architecture](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ARCHITECTURE.md) · [Roadmap](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/ROADMAP.md)  
-> **Scope:** A quadruped robot with an ability to navigate anywhere accross the room and monitor eldery.
+> **Stage:** 3 — Launch · **Platform:** D-Robotics RDK X5 + TROS  
+> **Related:** [Proposal](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/PROPOSAL.md) · [Architecture](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ARCHITECTURE.md) · [Roadmap](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/ROADMAP.md)  
+> **Scope:** A quadruped robot with an ability to navigate anywhere across the room and monitor eldery.
 
 ## 1. Bill of Materials (BOM)
 
@@ -14,7 +14,6 @@ Hardware required for the current prototype and final demonstration. Costs are e
 | 2 | ESP32 DevKit | 1 | ESP32 DevKit | 5V; 3.3V GPIO; Communication | In use | – |
 | 3 | Camera | 1 | - | 5V | Integrating | – |
 | 4 | Servo Motors | 12, TBD | miniServo | - | Installed | $35 |
-| 5 | Light sensors | 1 | - | 5V | Planned | – |
 | 6 | Power system | 1 | Battery / regulator | 5V | Planned | – |
 | 7 | 3D parts | 3 | PETG | – | Built | $0 (Self-Print) |
 | 8 | Storage | 1 | microSD | SD interface | In use | $15 |
